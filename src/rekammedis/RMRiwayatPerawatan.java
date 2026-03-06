@@ -622,7 +622,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-08-2025 14:52:06" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-09-2025 07:54:34" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -1009,6 +1009,11 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkAsuhanKeperawatanRalanBayi.setName("chkAsuhanKeperawatanRalanBayi"); // NOI18N
         chkAsuhanKeperawatanRalanBayi.setOpaque(false);
         chkAsuhanKeperawatanRalanBayi.setPreferredSize(new java.awt.Dimension(245, 22));
+        chkAsuhanKeperawatanRalanBayi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkAsuhanKeperawatanRalanBayiActionPerformed(evt);
+            }
+        });
         FormMenu.add(chkAsuhanKeperawatanRalanBayi);
 
         chkAsuhanKeperawatanRalanKandungan.setSelected(true);
@@ -1057,6 +1062,11 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkPenatalaksanaanTerapiOkupasi.setName("chkPenatalaksanaanTerapiOkupasi"); // NOI18N
         chkPenatalaksanaanTerapiOkupasi.setOpaque(false);
         chkPenatalaksanaanTerapiOkupasi.setPreferredSize(new java.awt.Dimension(245, 22));
+        chkPenatalaksanaanTerapiOkupasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkPenatalaksanaanTerapiOkupasiActionPerformed(evt);
+            }
+        });
         FormMenu.add(chkPenatalaksanaanTerapiOkupasi);
 
         chkAsuhanPsikolog.setSelected(true);
@@ -1372,11 +1382,16 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.add(chkCatatanDokter);
 
         chkCatatanObservasiIGD.setSelected(true);
-        chkCatatanObservasiIGD.setText("Catatan Observasi IGD");
+        chkCatatanObservasiIGD.setText("Observasi Pasien Selama Proses Merujuk");
         chkCatatanObservasiIGD.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkCatatanObservasiIGD.setName("chkCatatanObservasiIGD"); // NOI18N
         chkCatatanObservasiIGD.setOpaque(false);
         chkCatatanObservasiIGD.setPreferredSize(new java.awt.Dimension(245, 22));
+        chkCatatanObservasiIGD.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkCatatanObservasiIGDActionPerformed(evt);
+            }
+        });
         FormMenu.add(chkCatatanObservasiIGD);
 
         chkCatatanObservasiCHBP.setSelected(true);
@@ -2461,7 +2476,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
 
         ScrollMenu.setViewportView(FormMenu);
 
-        PanelAccor.add(ScrollMenu, java.awt.BorderLayout.CENTER);
+        PanelAccor.add(ScrollMenu, java.awt.BorderLayout.PAGE_END);
 
         internalFrame2.add(PanelAccor, java.awt.BorderLayout.WEST);
 
@@ -3879,6 +3894,18 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             Phrase.setEchoChar('\u2022');
         }
     }//GEN-LAST:event_ChkTampilPhraseActionPerformed
+
+    private void chkAsuhanKeperawatanRalanBayiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAsuhanKeperawatanRalanBayiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkAsuhanKeperawatanRalanBayiActionPerformed
+
+    private void chkPenatalaksanaanTerapiOkupasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkPenatalaksanaanTerapiOkupasiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkPenatalaksanaanTerapiOkupasiActionPerformed
+
+    private void chkCatatanObservasiIGDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCatatanObservasiIGDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkCatatanObservasiIGDActionPerformed
 
     /**
     * @param args the command line arguments

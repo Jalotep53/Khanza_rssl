@@ -61,8 +61,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal Masuk","Tanggal Pindah","Indikasi Pindah","Keterangan Indikasi Pindah",
             "Asal Ruang Rawat / Poliklinik","Ruang Rawat Selanjutnya","Metode Pemindahan","Diagnosa Utama","Diagnosa Sekunder","Prosedur Yang Sudah Dilakukan",
             "Obat Yang Telah Diberikan","Pemeriksaan Penunjang Yang Sudah Dilakukan","Peralatan Yang Menyertai","Keterangan Peralatan Menyertai",
-            "Menyetujui Pemindahan","Nama Keluarga/Penanggung Jawab","Hubungan","Keadaan Umum SbT","TD SbT","Nadi SbT","RR SbT","Suhu Sbt",
-            "Keluhan Utama Sebelum Transfer","Keadaan Umum StT","TD StT","Nadi StT","RR StT","Suhu Stt","Keluhan Utama Setelah Transfer","NIP Menyerahkan",
+            "Menyetujui Pemindahan","Nama Keluarga/Penanggung Jawab","Hubungan","Keadaan Umum SbT","TD SbT","Nadi SbT","RR SbT","Spo2 Sbt","Suhu Sbt",
+            "Keluhan Utama Sebelum Transfer","Keadaan Umum StT","TD StT","Nadi StT","RR StT","Spo2 StT","Suhu Stt","Keluhan Utama Setelah Transfer","NIP Menyerahkan",
             "Petugas Yang Menyerahkan","NIP Menerima","Petugas Yang Menerima"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -169,11 +169,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         TDSebelumTransfer.setDocument(new batasInput((int)7).getKata(TDSebelumTransfer));
         NadiSebelumTransfer.setDocument(new batasInput((int)5).getKata(NadiSebelumTransfer));
         RRSebelumTransfer.setDocument(new batasInput((int)5).getKata(RRSebelumTransfer));
+        SpO2SebelumTransfer.setDocument(new batasInput((int)5).getKata(SpO2SebelumTransfer));
         SuhuSebelumTransfer.setDocument(new batasInput((int)5).getKata(SuhuSebelumTransfer));
         KeluhanUtamaSetelahTransfer.setDocument(new batasInput((int)200).getKata(KeluhanUtamaSetelahTransfer));
         TDSetelahTransfer.setDocument(new batasInput((int)7).getKata(TDSetelahTransfer));
         NadiSetelahTransfer.setDocument(new batasInput((int)5).getKata(NadiSetelahTransfer));
         RRSetelahTransfer.setDocument(new batasInput((int)5).getKata(RRSetelahTransfer));
+        SpO2SetelahTransfer.setDocument(new batasInput((int)5).getKata(SpO2SetelahTransfer));
         SuhuSetelahTransfer.setDocument(new batasInput((int)5).getKata(SuhuSetelahTransfer));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
@@ -379,6 +381,10 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         NmPetugasMenerima = new widget.TextBox();
         BtnMenerima = new widget.Button();
         label16 = new widget.Label();
+        jLabel53 = new widget.Label();
+        SpO2SetelahTransfer = new widget.TextBox();
+        jLabel54 = new widget.Label();
+        SpO2SebelumTransfer = new widget.TextBox();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -646,7 +652,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel11.setBounds(740, 10, 30, 23);
 
         TanggalMasuk.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-04-2023 11:05:53" }));
+        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-02-2026 08:05:24" }));
         TanggalMasuk.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalMasuk.setName("TanggalMasuk"); // NOI18N
         TanggalMasuk.setOpaque(false);
@@ -665,7 +671,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         label12.setBounds(201, 40, 55, 23);
 
         TanggalPindah.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-04-2023 11:05:53" }));
+        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-02-2026 08:05:24" }));
         TanggalPindah.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPindah.setName("TanggalPindah"); // NOI18N
         TanggalPindah.setOpaque(false);
@@ -722,7 +728,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel14.setText("Metode Pemindahan :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(629, 80, 106, 23);
+        jLabel14.setBounds(629, 80, 104, 23);
 
         jLabel15.setText("Ruang Rawat Selanjutnya :");
         jLabel15.setName("jLabel15"); // NOI18N
@@ -1056,6 +1062,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
 
         RRSebelumTransfer.setFocusTraversalPolicyProvider(true);
         RRSebelumTransfer.setName("RRSebelumTransfer"); // NOI18N
+        RRSebelumTransfer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RRSebelumTransferActionPerformed(evt);
+            }
+        });
         RRSebelumTransfer.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 RRSebelumTransferKeyPressed(evt);
@@ -1317,6 +1328,46 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         FormInput.add(label16);
         label16.setBounds(46, 630, 90, 23);
 
+        jLabel53.setText("SpO2 :");
+        jLabel53.setName("jLabel53"); // NOI18N
+        FormInput.add(jLabel53);
+        jLabel53.setBounds(270, 580, 40, 23);
+
+        SpO2SetelahTransfer.setFocusTraversalPolicyProvider(true);
+        SpO2SetelahTransfer.setName("SpO2SetelahTransfer"); // NOI18N
+        SpO2SetelahTransfer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SpO2SetelahTransferActionPerformed(evt);
+            }
+        });
+        SpO2SetelahTransfer.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SpO2SetelahTransferKeyPressed(evt);
+            }
+        });
+        FormInput.add(SpO2SetelahTransfer);
+        SpO2SetelahTransfer.setBounds(316, 580, 60, 23);
+
+        jLabel54.setText("SpO2 :");
+        jLabel54.setName("jLabel54"); // NOI18N
+        FormInput.add(jLabel54);
+        jLabel54.setBounds(270, 470, 40, 23);
+
+        SpO2SebelumTransfer.setFocusTraversalPolicyProvider(true);
+        SpO2SebelumTransfer.setName("SpO2SebelumTransfer"); // NOI18N
+        SpO2SebelumTransfer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SpO2SebelumTransferActionPerformed(evt);
+            }
+        });
+        SpO2SebelumTransfer.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SpO2SebelumTransferKeyPressed(evt);
+            }
+        });
+        FormInput.add(SpO2SebelumTransfer);
+        SpO2SebelumTransfer.setBounds(314, 470, 60, 23);
+
         scrollInput.setViewportView(FormInput);
 
         internalFrame2.add(scrollInput, java.awt.BorderLayout.CENTER);
@@ -1357,7 +1408,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-04-2023" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1371,7 +1422,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-04-2023" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1533,6 +1584,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(NadiSebelumTransfer,"Nadi Sebelum Transfer");
         }else if(RRSebelumTransfer.getText().trim().equals("")){
             Valid.textKosong(RRSebelumTransfer,"RR Sebelum Transfer");
+        }else if(SpO2SebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(SpO2SebelumTransfer,"SpO2 Sebelum Transfer");
         }else if(SuhuSebelumTransfer.getText().trim().equals("")){
             Valid.textKosong(SuhuSebelumTransfer,"Suhu Sebelum Transfer");
         }else if(KeluhanUtamaSebelumTransfer.getText().trim().equals("")){
@@ -1543,6 +1596,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(NadiSetelahTransfer,"Nadi Setelah Transfer");
         }else if(RRSetelahTransfer.getText().trim().equals("")){
             Valid.textKosong(RRSetelahTransfer,"RR Setelah Transfer");
+        }else if(SpO2SetelahTransfer.getText().trim().equals("")){
+            Valid.textKosong(SpO2SetelahTransfer,"SpO2 Setelah Transfer");
         }else if(SuhuSetelahTransfer.getText().trim().equals("")){
             Valid.textKosong(SuhuSetelahTransfer,"Suhu Setelah Transfer");
         }else if(KeluhanUtamaSetelahTransfer.getText().trim().equals("")){
@@ -1628,6 +1683,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(NadiSebelumTransfer,"Nadi Sebelum Transfer");
         }else if(RRSebelumTransfer.getText().trim().equals("")){
             Valid.textKosong(RRSebelumTransfer,"RR Sebelum Transfer");
+        }else if(SpO2SebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(SpO2SebelumTransfer,"SpO2 Sebelum Transfer");
         }else if(SuhuSebelumTransfer.getText().trim().equals("")){
             Valid.textKosong(SuhuSebelumTransfer,"Suhu Sebelum Transfer");
         }else if(KeluhanUtamaSebelumTransfer.getText().trim().equals("")){
@@ -1638,6 +1695,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(NadiSetelahTransfer,"Nadi Setelah Transfer");
         }else if(RRSetelahTransfer.getText().trim().equals("")){
             Valid.textKosong(RRSetelahTransfer,"RR Setelah Transfer");
+        }else if(SpO2SetelahTransfer.getText().trim().equals("")){
+            Valid.textKosong(SpO2SetelahTransfer,"SpO2 Setelah Transfer");
         }else if(SuhuSetelahTransfer.getText().trim().equals("")){
             Valid.textKosong(SuhuSetelahTransfer,"Suhu Setelah Transfer");
         }else if(KeluhanUtamaSetelahTransfer.getText().trim().equals("")){
@@ -1696,9 +1755,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                             "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
                             "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
                             "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                            "transfer_pasien_antar_ruang.spo2_sebelum_transfer,transfer_pasien_antar_ruang.suhu_sebelum_transfer,"+
                             "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                            "transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                             "petugasmenerima.nama as petugasmenerima "+
                             "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1718,9 +1779,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                             "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
                             "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
                             "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                            "transfer_pasien_antar_ruang.spo2_sebelum_transfer,transfer_pasien_antar_ruang.suhu_sebelum_transfer,"+
                             "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                            "transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                             "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                             "petugasmenerima.nama as petugasmenerima "+
                             "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1774,12 +1837,14 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD SbT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi SbT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR SbT</b></td>"+
+                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SpO2 SbT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Sbt</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Sebelum Transfer</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum StT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD StT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi StT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR StT</b></td>"+
+                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SpO2 StT</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Stt</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Setelah Transfer</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menyerahkan</b></td>"+
@@ -1817,12 +1882,14 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                                "<td valign='top'>"+rs.getString("td_sebelum_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("nadi_sebelum_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("rr_sebelum_transfer")+"</td>"+
+                               "<td valign='top'>"+rs.getString("spo2_sebelum_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("suhu_sebelum_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("keluhan_utama_sebelum_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("keadaan_umum_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("td_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("nadi_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("rr_sesudah_transfer")+"</td>"+
+                               "<td valign='top'>"+rs.getString("spo2_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("suhu_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("keluhan_utama_sesudah_transfer")+"</td>"+
                                "<td valign='top'>"+rs.getString("nip_menyerahkan")+"</td>"+
@@ -2062,11 +2129,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_NadiSebelumTransferKeyPressed
 
     private void RRSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSebelumTransferKeyPressed
-        Valid.pindah(evt,NadiSebelumTransfer,SuhuSebelumTransfer);
+        Valid.pindah(evt,NadiSebelumTransfer,SpO2SebelumTransfer);
     }//GEN-LAST:event_RRSebelumTransferKeyPressed
 
     private void SuhuSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSebelumTransferKeyPressed
-        Valid.pindah(evt,RRSebelumTransfer,KeluhanUtamaSebelumTransfer);
+        Valid.pindah(evt,SpO2SebelumTransfer,KeluhanUtamaSebelumTransfer);
     }//GEN-LAST:event_SuhuSebelumTransferKeyPressed
 
     private void KeadaanUmumSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumSetelahTransferKeyPressed
@@ -2086,11 +2153,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_NadiSetelahTransferKeyPressed
 
     private void RRSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSetelahTransferKeyPressed
-        Valid.pindah(evt,NadiSetelahTransfer,SuhuSetelahTransfer);
+        Valid.pindah(evt,NadiSetelahTransfer,SpO2SetelahTransfer);
     }//GEN-LAST:event_RRSetelahTransferKeyPressed
 
     private void SuhuSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSetelahTransferKeyPressed
-        Valid.pindah(evt,RRSetelahTransfer,KeluhanUtamaSetelahTransfer);
+        Valid.pindah(evt,SpO2SetelahTransfer,KeluhanUtamaSetelahTransfer);
     }//GEN-LAST:event_SuhuSetelahTransferKeyPressed
 
     private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
@@ -2151,6 +2218,26 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih No.Pernyataan terlebih dahulu..!!");
         }
     }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
+
+    private void SpO2SetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SpO2SetelahTransferKeyPressed
+        Valid.pindah(evt,RRSetelahTransfer,SuhuSetelahTransfer);
+    }//GEN-LAST:event_SpO2SetelahTransferKeyPressed
+
+    private void SpO2SetelahTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SpO2SetelahTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SpO2SetelahTransferActionPerformed
+
+    private void SpO2SebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SpO2SebelumTransferActionPerformed
+        // TODO a
+    }//GEN-LAST:event_SpO2SebelumTransferActionPerformed
+
+    private void SpO2SebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SpO2SebelumTransferKeyPressed
+        Valid.pindah(evt,RRSetelahTransfer,SuhuSetelahTransfer);
+    }//GEN-LAST:event_SpO2SebelumTransferKeyPressed
+
+    private void RRSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RRSebelumTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RRSebelumTransferActionPerformed
 
     /**
     * @param args the command line arguments
@@ -2220,6 +2307,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.TextBox RuangSelanjutnya;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll5;
+    private widget.TextBox SpO2SebelumTransfer;
+    private widget.TextBox SpO2SetelahTransfer;
     private widget.TextBox SuhuSebelumTransfer;
     private widget.TextBox SuhuSetelahTransfer;
     private widget.TextBox TCari;
@@ -2278,6 +2367,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.Label jLabel50;
     private widget.Label jLabel51;
     private widget.Label jLabel52;
+    private widget.Label jLabel53;
+    private widget.Label jLabel54;
     private widget.Label jLabel57;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
@@ -2321,10 +2412,10 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
                         "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
                         "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
-                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,transfer_pasien_antar_ruang.spo2_sebelum_transfer,"+
                         "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
-                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                         "petugasmenerima.nama as petugasmenerima "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -2343,10 +2434,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
                         "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
                         "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
-                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,transfer_pasien_antar_ruang.spo2_sebelum_transfer,"+
                         "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
-                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                         "petugasmenerima.nama as petugasmenerima "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -2378,8 +2470,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         rs.getString("metode_pemindahan_pasien"),rs.getString("diagnosa_utama"),rs.getString("diagnosa_sekunder"),rs.getString("prosedur_yang_sudah_dilakukan"),rs.getString("obat_yang_telah_diberikan"),
                         rs.getString("pemeriksaan_penunjang_yang_dilakukan"),rs.getString("peralatan_yang_menyertai"),rs.getString("keterangan_peralatan_yang_menyertai"),rs.getString("pasien_keluarga_menyetujui"),
                         rs.getString("nama_menyetujui"),rs.getString("hubungan_menyetujui"),rs.getString("keadaan_umum_sebelum_transfer"),rs.getString("td_sebelum_transfer"),rs.getString("nadi_sebelum_transfer"),
-                        rs.getString("rr_sebelum_transfer"),rs.getString("suhu_sebelum_transfer"),rs.getString("keluhan_utama_sebelum_transfer"),rs.getString("keadaan_umum_sesudah_transfer"),
-                        rs.getString("td_sesudah_transfer"),rs.getString("nadi_sesudah_transfer"),rs.getString("rr_sesudah_transfer"),rs.getString("suhu_sesudah_transfer"),rs.getString("keluhan_utama_sesudah_transfer"),
+                        rs.getString("rr_sebelum_transfer"),rs.getString("spo2_sebelum_transfer"),rs.getString("suhu_sebelum_transfer"),rs.getString("keluhan_utama_sebelum_transfer"),rs.getString("keadaan_umum_sesudah_transfer"),
+                        rs.getString("td_sesudah_transfer"),rs.getString("nadi_sesudah_transfer"),rs.getString("rr_sesudah_transfer"),rs.getString("spo2_sesudah_transfer"),rs.getString("suhu_sesudah_transfer"),rs.getString("keluhan_utama_sesudah_transfer"),
                         rs.getString("nip_menyerahkan"),rs.getString("petugasmenyerahkan"),rs.getString("nip_menerima"),rs.getString("petugasmenerima")
                     });
                 }
@@ -2422,12 +2514,14 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         TDSebelumTransfer.setText("");
         NadiSebelumTransfer.setText("");
         RRSebelumTransfer.setText("");
+        SpO2SebelumTransfer.setText("");
         SuhuSebelumTransfer.setText("");
         KeluhanUtamaSebelumTransfer.setText("");
         KeadaanUmumSetelahTransfer.setSelectedIndex(0);
         TDSetelahTransfer.setText("");
         NadiSetelahTransfer.setText("");
         RRSetelahTransfer.setText("");
+        SpO2SetelahTransfer.setText("");
         SuhuSetelahTransfer.setText("");
         KeluhanUtamaSetelahTransfer.setText("");
         TabRawat.setSelectedIndex(0);
@@ -2460,12 +2554,14 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             TDSebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString()); 
             NadiSebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString()); 
             RRSebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString()); 
+            SpO2SebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
             SuhuSebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString()); 
             KeluhanUtamaSebelumTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()); 
             KeadaanUmumSetelahTransfer.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
             TDSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()); 
             NadiSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()); 
-            RRSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()); 
+            RRSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
+            SpO2SetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()); 
             SuhuSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()); 
             KeluhanUtamaSetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()); 
             KdPetugasMenyerahkan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString()); 
@@ -2543,8 +2639,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         if(Sequel.mengedittf("transfer_pasien_antar_ruang","no_rawat=? and tanggal_masuk=?","no_rawat=?,tanggal_masuk=?,tanggal_pindah=?,asal_ruang=?,ruang_selanjutnya=?,diagnosa_utama=?,"+
                 "diagnosa_sekunder=?,indikasi_pindah_ruang=?,keterangan_indikasi_pindah_ruang=?,prosedur_yang_sudah_dilakukan=?,obat_yang_telah_diberikan=?,metode_pemindahan_pasien=?,"+
                 "peralatan_yang_menyertai=?,keterangan_peralatan_yang_menyertai=?,pemeriksaan_penunjang_yang_dilakukan=?,pasien_keluarga_menyetujui=?,nama_menyetujui=?,hubungan_menyetujui=?,"+
-                "keluhan_utama_sebelum_transfer=?,keadaan_umum_sebelum_transfer=?,td_sebelum_transfer=?,nadi_sebelum_transfer=?,rr_sebelum_transfer=?,suhu_sebelum_transfer=?,"+
-                "keluhan_utama_sesudah_transfer=?,keadaan_umum_sesudah_transfer=?,td_sesudah_transfer=?,nadi_sesudah_transfer=?,rr_sesudah_transfer=?,suhu_sesudah_transfer=?,"+
+                "keluhan_utama_sebelum_transfer=?,keadaan_umum_sebelum_transfer=?,td_sebelum_transfer=?,nadi_sebelum_transfer=?,rr_sebelum_transfer=?,spo2_sebelum_transfer=?,suhu_sebelum_transfer=?,"+
+                "keluhan_utama_sesudah_transfer=?,keadaan_umum_sesudah_transfer=?,td_sesudah_transfer=?,nadi_sesudah_transfer=?,rr_sesudah_transfer=?,spo2_sesudah_transfer=?,suhu_sesudah_transfer=?,"+
                 "nip_menyerahkan=?,nip_menerima=?",34,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TanggalMasuk.getSelectedItem()+"")+" "+TanggalMasuk.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(TanggalPindah.getSelectedItem()+"")+" "+TanggalPindah.getSelectedItem().toString().substring(11,19),AsalRuang.getText(), 
@@ -2552,8 +2648,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 ProsedurDilakukan.getText(),ObatYangDiberikan.getText(),MetodePemindahan.getSelectedItem().toString(),PeralatanMenyertai.getSelectedItem().toString(),
                 KeteranganPeralatan.getText(),PemeriksaanPenunjang.getText(),MenyetujuiPemindahan.getSelectedItem().toString(),NamaMenyetujui.getText(),
                 HubunganMenyetujui.getSelectedItem().toString(),KeluhanUtamaSebelumTransfer.getText(),KeadaanUmumSebelumTransfer.getSelectedItem().toString(),
-                TDSebelumTransfer.getText(),NadiSebelumTransfer.getText(),RRSebelumTransfer.getText(),SuhuSebelumTransfer.getText(),KeluhanUtamaSetelahTransfer.getText(),
-                KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(), 
+                TDSebelumTransfer.getText(),NadiSebelumTransfer.getText(),RRSebelumTransfer.getText(),SpO2SebelumTransfer.getText(),SuhuSebelumTransfer.getText(),KeluhanUtamaSetelahTransfer.getText(),
+                KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(),SpO2SetelahTransfer.getText(), 
                 SuhuSetelahTransfer.getText(),KdPetugasMenyerahkan.getText(),KdPetugasMenerima.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),
                 tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()
             })==true){
@@ -2583,33 +2679,35 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 tbObat.setValueAt(TDSebelumTransfer.getText(),tbObat.getSelectedRow(),23);
                 tbObat.setValueAt(NadiSebelumTransfer.getText(),tbObat.getSelectedRow(),24);
                 tbObat.setValueAt(RRSebelumTransfer.getText(),tbObat.getSelectedRow(),25);
-                tbObat.setValueAt(SuhuSebelumTransfer.getText(),tbObat.getSelectedRow(),26);
-                tbObat.setValueAt(KeluhanUtamaSebelumTransfer.getText(),tbObat.getSelectedRow(),27);
-                tbObat.setValueAt(KeadaanUmumSetelahTransfer.getSelectedItem().toString(),tbObat.getSelectedRow(),28);
-                tbObat.setValueAt(TDSetelahTransfer.getText(),tbObat.getSelectedRow(),29);
-                tbObat.setValueAt(NadiSetelahTransfer.getText(),tbObat.getSelectedRow(),30);
-                tbObat.setValueAt(RRSetelahTransfer.getText(),tbObat.getSelectedRow(),31);
-                tbObat.setValueAt(SuhuSetelahTransfer.getText(),tbObat.getSelectedRow(),32);
-                tbObat.setValueAt(KeluhanUtamaSetelahTransfer.getText(),tbObat.getSelectedRow(),33);
-                tbObat.setValueAt(KdPetugasMenyerahkan.getText(),tbObat.getSelectedRow(),34);
-                tbObat.setValueAt(NmPetugasMenyerahkan.getText(),tbObat.getSelectedRow(),35);
-                tbObat.setValueAt(KdPetugasMenerima.getText(),tbObat.getSelectedRow(),36);
-                tbObat.setValueAt(NmPetugasMenerima.getText(),tbObat.getSelectedRow(),37);
+                tbObat.setValueAt(SpO2SebelumTransfer.getText(),tbObat.getSelectedRow(),26);
+                tbObat.setValueAt(SuhuSebelumTransfer.getText(),tbObat.getSelectedRow(),27);
+                tbObat.setValueAt(KeluhanUtamaSebelumTransfer.getText(),tbObat.getSelectedRow(),28);
+                tbObat.setValueAt(KeadaanUmumSetelahTransfer.getSelectedItem().toString(),tbObat.getSelectedRow(),29);
+                tbObat.setValueAt(TDSetelahTransfer.getText(),tbObat.getSelectedRow(),30);
+                tbObat.setValueAt(NadiSetelahTransfer.getText(),tbObat.getSelectedRow(),31);
+                tbObat.setValueAt(RRSetelahTransfer.getText(),tbObat.getSelectedRow(),32);
+                tbObat.setValueAt(SpO2SetelahTransfer.getText(),tbObat.getSelectedRow(),33);
+                tbObat.setValueAt(SuhuSetelahTransfer.getText(),tbObat.getSelectedRow(),34);
+                tbObat.setValueAt(KeluhanUtamaSetelahTransfer.getText(),tbObat.getSelectedRow(),35);
+                tbObat.setValueAt(KdPetugasMenyerahkan.getText(),tbObat.getSelectedRow(),36);
+                tbObat.setValueAt(NmPetugasMenyerahkan.getText(),tbObat.getSelectedRow(),37);
+                tbObat.setValueAt(KdPetugasMenerima.getText(),tbObat.getSelectedRow(),38);
+                tbObat.setValueAt(NmPetugasMenerima.getText(),tbObat.getSelectedRow(),39);
                 emptTeks();
                 TabRawat.setSelectedIndex(1);
         }
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("transfer_pasien_antar_ruang","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat & Tanggal Masuk",32,new String[]{
+        if(Sequel.menyimpantf("transfer_pasien_antar_ruang","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat & Tanggal Masuk",34,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TanggalMasuk.getSelectedItem()+"")+" "+TanggalMasuk.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(TanggalPindah.getSelectedItem()+"")+" "+TanggalPindah.getSelectedItem().toString().substring(11,19),AsalRuang.getText(), 
                 RuangSelanjutnya.getText(),DiagnosaUtama.getText(),DiagnosaSekunder.getText(),IndikasiPindah.getSelectedItem().toString(),KeteranganIndikasiPindahRuang.getText(), 
                 ProsedurDilakukan.getText(),ObatYangDiberikan.getText(),MetodePemindahan.getSelectedItem().toString(),PeralatanMenyertai.getSelectedItem().toString(),
                 KeteranganPeralatan.getText(),PemeriksaanPenunjang.getText(),MenyetujuiPemindahan.getSelectedItem().toString(),NamaMenyetujui.getText(),
                 HubunganMenyetujui.getSelectedItem().toString(),KeluhanUtamaSebelumTransfer.getText(),KeadaanUmumSebelumTransfer.getSelectedItem().toString(),
-                TDSebelumTransfer.getText(),NadiSebelumTransfer.getText(),RRSebelumTransfer.getText(),SuhuSebelumTransfer.getText(),KeluhanUtamaSetelahTransfer.getText(),
-                KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(), 
+                TDSebelumTransfer.getText(),NadiSebelumTransfer.getText(),RRSebelumTransfer.getText(),SpO2SebelumTransfer.getText(),SuhuSebelumTransfer.getText(),KeluhanUtamaSetelahTransfer.getText(),
+                KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(),SpO2SetelahTransfer.getText(),
                 SuhuSetelahTransfer.getText(),KdPetugasMenyerahkan.getText(),KdPetugasMenerima.getText()
             })==true){
                 emptTeks();

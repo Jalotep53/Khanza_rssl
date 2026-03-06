@@ -11,6 +11,8 @@
  */
 package simrskhanza;
 
+import java.net.URL;
+import java.util.Enumeration;
 import usu.widget.util.WidgetUtilities;
 
 /**
@@ -23,6 +25,18 @@ public class SIMRSKhanza {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        try {
+            System.out.println("Loaded widget.Table from: " +
+                widget.Table.class.getProtectionDomain().getCodeSource().getLocation());
+            Enumeration<URL> resources =
+                SIMRSKhanza.class.getClassLoader().getResources("widget/Table.class");
+            while (resources.hasMoreElements()) {
+                System.out.println("Found resource widget/Table.class at: " + resources.nextElement());
+            }
+        } catch (Exception e) {
+            System.out.println("Unable to resolve widget.Table location: " + e);
+        }
+
         WidgetUtilities.invokeLater(() -> {
            frmUtama utama=frmUtama.getInstance();
            utama.isWall();

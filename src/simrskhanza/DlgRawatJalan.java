@@ -120,6 +120,7 @@ import rekammedis.RMPenilaianAwalKeperawatanBayiAnak;
 import rekammedis.RMPenilaianAwalKeperawatanGigi;
 import rekammedis.RMPenilaianAwalKeperawatanIGD;
 import rekammedis.RMPenilaianAwalKeperawatanKebidanan;
+import rekammedis.RMAsesmenAwalIGDPonek;
 import rekammedis.RMPenilaianAwalKeperawatanRalan;
 import rekammedis.RMPenilaianAwalKeperawatanRalanGeriatri;
 import rekammedis.RMPenilaianAwalKeperawatanRalanPsikiatri;
@@ -3997,7 +3998,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         });
 
         BtnAwalKeperawatanKandungan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
-        BtnAwalKeperawatanKandungan.setText("Awal Keperawatan Kandungan");
+        BtnAwalKeperawatanKandungan.setText("Asesmen Awal IGD Ponek");
         BtnAwalKeperawatanKandungan.setFocusPainted(false);
         BtnAwalKeperawatanKandungan.setFont(new java.awt.Font("Tahoma", 0, 11)); 
         BtnAwalKeperawatanKandungan.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -4413,7 +4414,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         });
 
         BtnCatatanObservasiIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
-        BtnCatatanObservasiIGD.setText("Observasi IGD");
+        BtnCatatanObservasiIGD.setText("Observasi Pasien Selama Proses Merujuk");
         BtnCatatanObservasiIGD.setFocusPainted(false);
         BtnCatatanObservasiIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); 
         BtnCatatanObservasiIGD.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -7911,14 +7912,14 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnAwalKeperawatanGigiActionPerformed
-
+    
     private void BtnAwalKeperawatanKandunganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAwalKeperawatanKandunganActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             TCari.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            RMPenilaianAwalKeperawatanKebidanan form=new RMPenilaianAwalKeperawatanKebidanan(null,false);
+            RMAsesmenAwalIGDPonek form=new RMAsesmenAwalIGDPonek(null,false);
             form.isCek();
             form.emptTeks();
             form.setNoRm(TNoRw.getText(),DTPCari2.getDate());

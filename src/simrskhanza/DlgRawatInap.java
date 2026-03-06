@@ -37,6 +37,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.awt.Desktop;
+import java.net.URI;
+import java.net.URLEncoder;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -208,7 +211,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
                 if (colIndex==0) {
-                    a=true;
+                    a=true; 
                 }
                 return a;
              }
@@ -3621,7 +3624,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         });
 
         BtnAwalKeperawatanKandungan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnAwalKeperawatanKandungan.setText("Awal Keperawatan Kandungan");
+        BtnAwalKeperawatanKandungan.setText("Asesmen Awal IGD Ponek");
         BtnAwalKeperawatanKandungan.setFocusPainted(false);
         BtnAwalKeperawatanKandungan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnAwalKeperawatanKandungan.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -5397,34 +5400,62 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                 }   break;
             case 3:
                 if(tabModePemeriksaan.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    JOptionPane.showMessageDialog(null,
+                        "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     BtnBatal.requestFocus();
-                }else if(tabModePemeriksaan.getRowCount()!=0){
-                    Map<String, Object> param = new HashMap<>();
-                    param.put("namars",akses.getnamars());
-                    param.put("alamatrs",akses.getalamatrs());
-                    param.put("kotars",akses.getkabupatenrs());
-                    param.put("propinsirs",akses.getpropinsirs());
-                    param.put("kontakrs",akses.getkontakrs());
-                    param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
-                    
-                    String tgl=" pemeriksaan_ranap.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
-                    Valid.MyReportqry("rptInapPemeriksaan.jasper","report","::[ Data Pemeriksaan Rawat Inap ]::",
-                            "select pemeriksaan_ranap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                            "pemeriksaan_ranap.tgl_perawatan,pemeriksaan_ranap.jam_rawat,pemeriksaan_ranap.suhu_tubuh,pemeriksaan_ranap.tensi, " +
-                            "pemeriksaan_ranap.nadi,pemeriksaan_ranap.respirasi,pemeriksaan_ranap.tinggi, " +
-                            "pemeriksaan_ranap.berat,pemeriksaan_ranap.spo2,pemeriksaan_ranap.gcs,pemeriksaan_ranap.kesadaran,pemeriksaan_ranap.keluhan, " +
-                            "pemeriksaan_ranap.pemeriksaan,pemeriksaan_ranap.alergi,pemeriksaan_ranap.penilaian,pemeriksaan_ranap.rtl,"+
-                            "pemeriksaan_ranap.instruksi,pemeriksaan_ranap.evaluasi,pemeriksaan_ranap.nip,pegawai.nama "+
-                            "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
-                            "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik where "+
-                            tgl+"and (pemeriksaan_ranap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                            "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.alergi like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.keluhan like '%"+TCari.getText().trim()+"%' or "+
-                            "pemeriksaan_ranap.penilaian like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.rtl like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.pemeriksaan like '%"+TCari.getText().trim()+"%' or "+
-                            "pegawai.nama like '%"+TCari.getText().trim()+"%') order by pemeriksaan_ranap.no_rawat desc",param);
+                }else{
+                    try{
+                        boolean ditemukan = false;
+
+                        // Debug: cek jumlah baris
+                        System.out.println("Jumlah baris: " + tbPemeriksaan.getRowCount());
+
+                        for(int i=0; i<tbPemeriksaan.getRowCount(); i++){
+                            Object checkValue = tbPemeriksaan.getValueAt(i, 0);
+
+                            // Debug: cek nilai dan tipe data
+                            System.out.println("Baris " + i + " - Nilai: " + checkValue + 
+                                               ", Tipe: " + (checkValue != null ? checkValue.getClass().getName() : "null"));
+
+                            Boolean cek = null;
+
+                            // Handle berbagai kemungkinan tipe data
+                            if(checkValue instanceof Boolean){
+                                cek = (Boolean) checkValue;
+                            } else if(checkValue instanceof String){
+                                cek = checkValue.equals("true") || checkValue.equals("1");
+                            } else if(checkValue instanceof Integer){
+                                cek = ((Integer)checkValue) == 1;
+                            }
+
+                            if(cek != null && cek){
+                                ditemukan = true;
+                                String no_rawat = tbPemeriksaan.getValueAt(i, 1).toString();
+                                String jam_rawat = tbPemeriksaan.getValueAt(i, 3).toString();
+                                String tgl1 = Valid.SetTgl(DTPCari1.getSelectedItem()+"");
+                                String tgl2 = Valid.SetTgl(DTPCari2.getSelectedItem()+"");
+
+                                String url = "http://192.168.100.161/Klinik2/myproject/pdfcppt_ranap_single.php"
+                                          + "?no_rawat=" + no_rawat
+                                          + "&jam_rawat=" + jam_rawat
+                                          + "&tgl_perawatan1=" + tgl1
+                                          + "&tgl_perawatan2=" + tgl2;
+
+                                System.out.println("URL: " + url); // Debug URL
+                                Desktop.getDesktop().browse(new URI(url));
+                                break;
+                            }
+                        }
+
+                        if(!ditemukan){
+                            JOptionPane.showMessageDialog(null,
+                                "Silakan centang data pemeriksaan yang akan dicetak!");
+                        }
+                    }catch(Exception e){
+                        e.printStackTrace(); // Tampilkan stack trace lengkap
+                        JOptionPane.showMessageDialog(null,
+                            "Gagal membuka halaman: " + e.getMessage());
+                    }
                 }   break;
             case 4:
                 if(tabModeObstetri.getRowCount()==0){

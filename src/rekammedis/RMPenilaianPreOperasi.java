@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -52,6 +53,9 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
     private DlgCariDokter dokter=new DlgCariDokter(null,false);
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
+    private widget.Tanggal TglAsuhan;
+    private widget.Tanggal DTPCari1;
+    private widget.Tanggal DTPCari2;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -59,6 +63,13 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
     public RMPenilaianPreOperasi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        TglAsuhan = new widget.Tanggal();
+        TglAsuhan.setName("TglAsuhan");
+        TglAsuhan.setPreferredSize(new java.awt.Dimension(100, 23));
+        FormInput.add(TglAsuhan);
+        TglAsuhan.setBounds(594, 40, 130, 23);
+        DTPCari1 = new widget.Tanggal();
+        DTPCari2 = new widget.Tanggal();
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Dokter","Nama Dokter","Tanggal","Ringkasan Klinik","Pemeriksaan Fisik",
@@ -218,7 +229,6 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         jLabel11 = new widget.Label();
         jSeparator1 = new javax.swing.JSeparator();
         label11 = new widget.Label();
-        TglAsuhan = new widget.Tanggal();
         jLabel109 = new widget.Label();
         scrollPane14 = new widget.ScrollPane();
         RingkasanKlinik = new widget.TextArea();
@@ -251,9 +261,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         tbObat = new widget.Table();
         panelGlass9 = new widget.panelisi();
         jLabel19 = new widget.Label();
-        DTPCari1 = new widget.Tanggal();
         jLabel21 = new widget.Label();
-        DTPCari2 = new widget.Tanggal();
         jLabel6 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
@@ -286,7 +294,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         setUndecorated(true);
         setResizable(false);
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pengkajian Pre Operasi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Asesmen Pra Operasi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setPreferredSize(new java.awt.Dimension(467, 500));
@@ -542,21 +550,8 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         FormInput.add(label11);
         label11.setBounds(538, 40, 52, 23);
 
-        TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-04-2025 18:58:50" }));
-        TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
-        TglAsuhan.setName("TglAsuhan"); // NOI18N
-        TglAsuhan.setOpaque(false);
-        TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TglAsuhanKeyPressed(evt);
-            }
-        });
-        FormInput.add(TglAsuhan);
-        TglAsuhan.setBounds(594, 40, 130, 23);
-
         jLabel109.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel109.setText("I. Ringkasan Klinik :");
+        jLabel109.setText("I. Indikasi Tindakan Bedah :");
         jLabel109.setName("jLabel109"); // NOI18N
         FormInput.add(jLabel109);
         jLabel109.setBounds(10, 70, 190, 23);
@@ -579,7 +574,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane14.setBounds(44, 90, 680, 63);
 
         jLabel110.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel110.setText("II. Pemeriksaan Fisik :");
+        jLabel110.setText("II. Rencana Tindakan Bedah :");
         jLabel110.setName("jLabel110"); // NOI18N
         FormInput.add(jLabel110);
         jLabel110.setBounds(10, 160, 190, 23);
@@ -609,7 +604,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane15.setBounds(44, 180, 680, 63);
 
         jLabel111.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel111.setText("III. Pemeriksaan Diagnostik :");
+        jLabel111.setText("III. Prosedur Tindakan Bedah :");
         jLabel111.setName("jLabel111"); // NOI18N
         FormInput.add(jLabel111);
         jLabel111.setBounds(10, 250, 190, 23);
@@ -639,7 +634,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane16.setBounds(44, 270, 680, 63);
 
         jLabel112.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel112.setText("IV. Diagnosa Pre Operasi :");
+        jLabel112.setText("IV. Alternative Lain :");
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
         jLabel112.setBounds(10, 340, 190, 23);
@@ -669,10 +664,10 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane17.setBounds(44, 360, 680, 63);
 
         jLabel113.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel113.setText("V. Rencana Tindakan Bedah :");
+        jLabel113.setText("V. Resiko/Komplikasi dan Kemungkinan Pendarahan Intra Operasi :");
         jLabel113.setName("jLabel113"); // NOI18N
         FormInput.add(jLabel113);
-        jLabel113.setBounds(10, 430, 190, 23);
+        jLabel113.setBounds(10, 430, 380, 23);
 
         jSeparator5.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator5.setForeground(new java.awt.Color(239, 244, 234));
@@ -699,7 +694,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane18.setBounds(44, 450, 680, 63);
 
         jLabel114.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel114.setText("VI. Hal-hal Yang Perlu Dipersiapkan :");
+        jLabel114.setText("VI. Diagnosa Pre Operasi :");
         jLabel114.setName("jLabel114"); // NOI18N
         FormInput.add(jLabel114);
         jLabel114.setBounds(10, 520, 190, 23);
@@ -729,7 +724,7 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         scrollPane19.setBounds(44, 540, 680, 63);
 
         jLabel115.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel115.setText("VII. Terapi Pre Operasi :");
+        jLabel115.setText("VII. Pemantauan Khusus pada Tindakan :");
         jLabel115.setName("jLabel115"); // NOI18N
         FormInput.add(jLabel115);
         jLabel115.setBounds(10, 610, 190, 23);
@@ -798,27 +793,11 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
 
-        DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-04-2025" }));
-        DTPCari1.setDisplayFormat("dd-MM-yyyy");
-        DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
-        panelGlass9.add(DTPCari1);
-
         jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel21.setText("s.d.");
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass9.add(jLabel21);
-
-        DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-04-2025" }));
-        DTPCari2.setDisplayFormat("dd-MM-yyyy");
-        DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
-        panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
         jLabel6.setName("jLabel6"); // NOI18N
@@ -1261,8 +1240,6 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
-    private widget.Tanggal DTPCari1;
-    private widget.Tanggal DTPCari2;
     private widget.TextArea DiagnosaPreOperasi;
     private widget.PanelBiasa FormInput;
     private widget.TextArea HalYangDipersiapkan;
@@ -1284,7 +1261,6 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
     private javax.swing.JTabbedPane TabRawat;
     private widget.TextBox TanggalRegistrasi;
     private widget.TextArea TerapiPreOp;
-    private widget.Tanggal TglAsuhan;
     private widget.TextBox TglLahir;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;

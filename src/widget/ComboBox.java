@@ -6,12 +6,14 @@
 package widget; 
 
 import java.awt.Color;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 
 /**
  *
  * @author dosen3
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public final class ComboBox extends JComboBox {
 
     public ComboBox(){
@@ -19,5 +21,10 @@ public final class ComboBox extends JComboBox {
         setBackground(new Color(255,255,255));
         setForeground(new Color(50,50,50));
         setSize(WIDTH,23);
-    } 
+    }
+
+    // Overload ini membantu NetBeans/Matisse yang kadang meminta signature eksplisit.
+    public void setModel(DefaultComboBoxModel model) {
+        super.setModel(model);
+    }
 }

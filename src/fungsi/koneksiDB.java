@@ -1015,6 +1015,9 @@ public class koneksiDB {
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
             var=prop.getProperty("TAMPILKANCOPYRESEPDOKTERLAIN");
+            if(var==null){
+                var="no";
+            }
         }catch(Exception e){
             var="no"; 
         }

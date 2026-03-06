@@ -1134,6 +1134,14 @@ public final class validasi {
         }
     }
 
+    public void pindah(java.awt.event.KeyEvent evt,widget.ComboBox kiri,widget.TextBox kanan){
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            kanan.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            kiri.requestFocus();
+        }
+    }
+
     public void pindah(java.awt.event.KeyEvent evt,JComboBox kiri,JDateTimePicker kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
@@ -1158,7 +1166,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,JDateTimePicker kiri,JTextField kanan){
+    public void pindah(java.awt.event.KeyEvent evt,JDateTimePicker kiri,TextBox kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1342,17 +1350,23 @@ public final class validasi {
     
     public void textKosong(JTextField teks,String pesan){
         JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
-        teks.requestFocus();
+        if(teks!=null){
+            teks.requestFocus();
+        }
     }
 
     public void textKosong(JTextArea teks,String pesan){
         JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
-        teks.requestFocus();
+        if(teks!=null){
+            teks.requestFocus();
+        }
     }
     
     public void textKosong(JButton teks,String pesan){
         JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
-        teks.requestFocus();
+        if(teks!=null){
+            teks.requestFocus();
+        }
     }
 
     public void tabelKosong(DefaultTableModel tabMode) {
@@ -1364,7 +1378,9 @@ public final class validasi {
 
     public void textKosong(JComboBox teks, String pesan) {
         JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
-        teks.requestFocus();
+        if(teks!=null){
+            teks.requestFocus();
+        }
     }
     
     public String SetAngka(double nilai){        

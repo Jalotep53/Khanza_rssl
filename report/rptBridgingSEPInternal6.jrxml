@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 5.2.0  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="390" columnWidth="533" leftMargin="42" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4b011cd6-3692-40a3-8405-4d0ebaaf5dee">
 	<property name="ireport.zoom" value="2.0"/>
@@ -905,7 +905,7 @@ and bridging_sep_internal.tglrujukan=$P{tglrujukan}  and bridging_sep_internal.k
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{flagprosedur}.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{flagprosedur}==null?"":$F{flagprosedur}).replace("0","- Prosedur Tidak Berkelanjutan").replace("1","- Prosedur dan Terapi Berkelanjutan")]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="">
 				<reportElement mode="Transparent" x="326" y="96" width="204" height="13" uuid="6fcb8e41-fa02-4942-8977-880330c7f4f1">
@@ -932,3 +932,4 @@ and bridging_sep_internal.tglrujukan=$P{tglrujukan}  and bridging_sep_internal.k
 		<band/>
 	</summary>
 </jasperReport>
+

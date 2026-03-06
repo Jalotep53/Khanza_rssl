@@ -251,7 +251,7 @@ public final class akses {
             surat_keterangan_layak_terbang=false,bayar_beban_hutang_lain=false,surat_persetujuan_pemeriksaan_hiv=false,skrining_instrumen_acrs=false,surat_pernyataan_memilih_dpjp=false,
             skrining_instrumen_mental_emosional=false,pelanggan_lab_kesehatan_lingkungan=false,kriteria_masuk_nicu=false,kriteria_keluar_nicu=false,penilaian_medis_ranap_psikiatrik=false,
             kriteria_masuk_picu=false,kriteria_keluar_picu=false,master_sampel_bakumutu=false,skrining_instrumen_amt=false,parameter_pengujian_lab_kesehatan_lingkungan=false,
-            nilai_normal_baku_mutu_lab_kesehatan_lingkungan=false,skrining_pneumonia_severity_index=false,permintaan_pengujian_sampel_lab_kesehatan_lingkungan=false;
+            nilai_normal_baku_mutu_lab_kesehatan_lingkungan=false,skrining_pneumonia_severity_index=false,permintaan_pengujian_sampel_lab_kesehatan_lingkungan=false,surat_perintah_rawat_inap=false;
     
     public static void setData(String user, String pass) {
         try {        
@@ -4699,6 +4699,7 @@ public final class akses {
     public static boolean getpemeriksaan_lab_mb(){return akses.pemeriksaan_lab_mb;}
     public static boolean getubah_petugas_lab_mb(){return akses.ubah_petugas_lab_mb;}
     public static boolean getpenilaian_pre_operasi(){return akses.penilaian_pre_operasi;}
+    public static boolean getsurat_perintah_rawat_inap(){return akses.surat_perintah_rawat_inap;}
     public static boolean getpenilaian_pre_anestesi(){return akses.penilaian_pre_anestesi;}
     public static boolean getperencanaan_pemulangan(){return akses.perencanaan_pemulangan;}
     public static boolean getpenilaian_lanjutan_resiko_jatuh_dewasa(){return akses.penilaian_lanjutan_resiko_jatuh_dewasa;}

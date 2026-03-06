@@ -265,7 +265,7 @@
         </Property>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="1">
-            <StringItem index="0" value="04-09-2025 07:54:34"/>
+            <StringItem index="0" value="26-02-2026 09:14:24"/>
           </StringArray>
         </Property>
         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy HH:mm:ss"/>
@@ -919,7 +919,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
-                          <BorderConstraints direction="Center"/>
+                          <BorderConstraints direction="Last"/>
                         </Constraint>
                       </Constraints>
 
@@ -1054,6 +1054,9 @@
                                   <Dimension value="[245, 22]"/>
                                 </Property>
                               </Properties>
+                              <Events>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkAsuhanKeperawatanRalanBayiActionPerformed"/>
+                              </Events>
                             </Component>
                             <Component class="widget.CekBox" name="chkAsuhanKeperawatanRalanKandungan">
                               <Properties>
@@ -1126,6 +1129,9 @@
                                   <Dimension value="[245, 22]"/>
                                 </Property>
                               </Properties>
+                              <Events>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkPenatalaksanaanTerapiOkupasiActionPerformed"/>
+                              </Events>
                             </Component>
                             <Component class="widget.CekBox" name="chkAsuhanPsikolog">
                               <Properties>
@@ -1598,7 +1604,7 @@
                             <Component class="widget.CekBox" name="chkCatatanObservasiIGD">
                               <Properties>
                                 <Property name="selected" type="boolean" value="true"/>
-                                <Property name="text" type="java.lang.String" value="Catatan Observasi IGD"/>
+                                <Property name="text" type="java.lang.String" value="Observasi Pasien Selama Proses Merujuk"/>
                                 <Property name="horizontalAlignment" type="int" value="2"/>
                                 <Property name="name" type="java.lang.String" value="chkCatatanObservasiIGD" noResource="true"/>
                                 <Property name="opaque" type="boolean" value="false"/>
@@ -1606,6 +1612,9 @@
                                   <Dimension value="[245, 22]"/>
                                 </Property>
                               </Properties>
+                              <Events>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkCatatanObservasiIGDActionPerformed"/>
+                              </Events>
                             </Component>
                             <Component class="widget.CekBox" name="chkCatatanObservasiCHBP">
                               <Properties>

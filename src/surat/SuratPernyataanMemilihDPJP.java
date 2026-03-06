@@ -35,7 +35,6 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
-import kepegawaian.DlgCariPetugas;
 
 
 /**
@@ -50,7 +49,8 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private DlgCariPetugas petugas=new DlgCariPetugas(null,false);
+    private DlgCariDokter dokter=new DlgCariDokter(null,false);
+    private DlgCariDokter dokter1=new DlgCariDokter(null,false);
     private String finger="",finger2="",lokasifile="",lokasifile2="";
     
     /** Creates new form DlgRujuk
@@ -62,7 +62,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Pernyataan","No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Pembuat Pernyataan","Alamat Pembuat Pernyataan",
-            "Tgl.Lahir","J.K.P.P.","Hubungan","Saksi I Keluarga","Kode Dokter","Nama Dokter","Nip","Saksi II Petugas"
+            "Tgl.Lahir","J.K.P.P.","Hubungan","Saksi I Keluarga","Kode Dokter Awal","Nama Dokter Awal","Kode Dokter Pengganti","Nama Dokter Pengganti"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -114,7 +114,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         NoPenyataan.setDocument(new batasInput((byte)20).getKata(NoPenyataan));
         PembuatPernyataan.setDocument(new batasInput((int)50).getKata(PembuatPernyataan));
         AlamatPembuatPernyataan.setDocument(new batasInput((int)100).getKata(AlamatPembuatPernyataan));
-        SaksiKeluarga.setDocument(new batasInput((int)50).getKata(SaksiKeluarga));
+        Alasan.setDocument(new batasInput((int)50).getKata(Alasan));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         ChkInput.setSelected(false);
@@ -146,17 +146,17 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
             });
         }
         
-        petugas.addWindowListener(new WindowListener() {
+        dokter1.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
             @Override
             public void windowClosing(WindowEvent e) {}
             @Override
             public void windowClosed(WindowEvent e) {
-                if(petugas.getTable().getSelectedRow()!= -1){
-                    KdPerawat.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                    NmPerawat.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                    KdPerawat.requestFocus();
+                if(dokter1.getTable().getSelectedRow()!= -1){
+                    KdDokter1.setText(dokter1.getTable().getValueAt(dokter1.getTable().getSelectedRow(),0).toString());
+                    NmDokter1.setText(dokter1.getTable().getValueAt(dokter1.getTable().getSelectedRow(),1).toString());
+                    KdDokter1.requestFocus();
                 }
             }
             @Override
@@ -277,11 +277,12 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         jSeparator3 = new javax.swing.JSeparator();
         jLabel101 = new widget.Label();
         label15 = new widget.Label();
-        KdPerawat = new widget.TextBox();
-        NmPerawat = new widget.TextBox();
-        BtnPerawat = new widget.Button();
+        KdDokter1 = new widget.TextBox();
+        NmDokter1 = new widget.TextBox();
+        BtnDokter1 = new widget.Button();
         jLabel42 = new widget.Label();
-        SaksiKeluarga = new widget.TextBox();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Alasan = new javax.swing.JTextArea();
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
@@ -310,7 +311,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-09-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -324,7 +325,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-09-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -670,7 +671,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
 
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 203));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 403));
         FormInput.setLayout(null);
 
         jSeparator14.setBackground(new java.awt.Color(239, 244, 234));
@@ -702,7 +703,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         FormInput.add(TNoRM);
         TNoRM.setBounds(217, 10, 100, 23);
 
-        label14.setText("Dokter :");
+        label14.setText("Dokter Awal :");
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -787,7 +788,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         HubunganDenganPasien.setBounds(105, 90, 135, 23);
 
         TglPernyataan.setForeground(new java.awt.Color(50, 70, 50));
-        TglPernyataan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-09-2025" }));
+        TglPernyataan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-02-2026" }));
         TglPernyataan.setDisplayFormat("dd-MM-yyyy");
         TglPernyataan.setName("TglPernyataan"); // NOI18N
         TglPernyataan.setOpaque(false);
@@ -849,6 +850,11 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
 
         AlamatPembuatPernyataan.setHighlighter(null);
         AlamatPembuatPernyataan.setName("AlamatPembuatPernyataan"); // NOI18N
+        AlamatPembuatPernyataan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AlamatPembuatPernyataanActionPerformed(evt);
+            }
+        });
         AlamatPembuatPernyataan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 AlamatPembuatPernyataanKeyPressed(evt);
@@ -868,7 +874,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         jLabel39.setBounds(0, 120, 101, 23);
 
         TanggalLahir.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-09-2025" }));
+        TanggalLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-02-2026" }));
         TanggalLahir.setDisplayFormat("dd-MM-yyyy");
         TanggalLahir.setName("TanggalLahir"); // NOI18N
         TanggalLahir.setOpaque(false);
@@ -908,56 +914,56 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         FormInput.add(jLabel101);
         jLabel101.setBounds(10, 150, 180, 23);
 
-        label15.setText("Saksi II Petugas :");
+        label15.setText("Dokter Pengganti :");
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
         label15.setBounds(0, 170, 130, 23);
 
-        KdPerawat.setEditable(false);
-        KdPerawat.setName("KdPerawat"); // NOI18N
-        KdPerawat.setPreferredSize(new java.awt.Dimension(80, 23));
-        FormInput.add(KdPerawat);
-        KdPerawat.setBounds(134, 170, 100, 23);
+        KdDokter1.setEditable(false);
+        KdDokter1.setName("KdDokter1"); // NOI18N
+        KdDokter1.setPreferredSize(new java.awt.Dimension(80, 23));
+        FormInput.add(KdDokter1);
+        KdDokter1.setBounds(134, 170, 100, 23);
 
-        NmPerawat.setEditable(false);
-        NmPerawat.setName("NmPerawat"); // NOI18N
-        NmPerawat.setPreferredSize(new java.awt.Dimension(207, 23));
-        FormInput.add(NmPerawat);
-        NmPerawat.setBounds(236, 170, 193, 23);
+        NmDokter1.setEditable(false);
+        NmDokter1.setName("NmDokter1"); // NOI18N
+        NmDokter1.setPreferredSize(new java.awt.Dimension(207, 23));
+        FormInput.add(NmDokter1);
+        NmDokter1.setBounds(236, 170, 193, 23);
 
-        BtnPerawat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPerawat.setMnemonic('2');
-        BtnPerawat.setToolTipText("Alt+2");
-        BtnPerawat.setName("BtnPerawat"); // NOI18N
-        BtnPerawat.setPreferredSize(new java.awt.Dimension(28, 23));
-        BtnPerawat.addActionListener(new java.awt.event.ActionListener() {
+        BtnDokter1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter1.setMnemonic('2');
+        BtnDokter1.setToolTipText("Alt+2");
+        BtnDokter1.setName("BtnDokter1"); // NOI18N
+        BtnDokter1.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnPerawatActionPerformed(evt);
+                BtnDokter1ActionPerformed(evt);
             }
         });
-        BtnPerawat.addKeyListener(new java.awt.event.KeyAdapter() {
+        BtnDokter1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnPerawatKeyPressed(evt);
+                BtnDokter1KeyPressed(evt);
             }
         });
-        FormInput.add(BtnPerawat);
-        BtnPerawat.setBounds(431, 170, 28, 23);
+        FormInput.add(BtnDokter1);
+        BtnDokter1.setBounds(431, 170, 28, 23);
 
-        jLabel42.setText("Saksi I Keluarga :");
+        jLabel42.setText("Alasan :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(460, 170, 110, 23);
 
-        SaksiKeluarga.setHighlighter(null);
-        SaksiKeluarga.setName("SaksiKeluarga"); // NOI18N
-        SaksiKeluarga.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                SaksiKeluargaKeyPressed(evt);
-            }
-        });
-        FormInput.add(SaksiKeluarga);
-        SaksiKeluarga.setBounds(574, 170, 280, 23);
+        jScrollPane1.setName("jScrollPane1"); // NOI18N
+
+        Alasan.setColumns(20);
+        Alasan.setRows(5);
+        Alasan.setName("Alasan"); // NOI18N
+        jScrollPane1.setViewportView(Alasan);
+
+        FormInput.add(jScrollPane1);
+        jScrollPane1.setBounds(580, 176, 270, 20);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -975,23 +981,23 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
             Valid.textKosong(BtnDokter,"Dokter");
         }else if(PembuatPernyataan.getText().trim().equals("")){
             Valid.textKosong(PembuatPernyataan,"Pembuat Pernyataan");
-        }else if(NmPerawat.getText().trim().equals("")){
-            Valid.textKosong(NmPerawat,"Saksi II Perawat");
-        }else if(SaksiKeluarga.getText().trim().equals("")){
-            Valid.textKosong(SaksiKeluarga,"Saksi I Keluarga");
+        }else if(NmDokter1.getText().trim().equals("")){
+            Valid.textKosong(NmDokter1,"Dokter Pengganti");
+        }else if(Alasan.getText().trim().equals("")){
+            Valid.textKosong(Alasan,"Alasan");
         }else{
             if(Sequel.menyimpantf("surat_pernyataan_memilih_dpjp","?,?,?,?,?,?,?,?,?,?,?","Data",11,new String[]{
-                    NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),KdDokter.getText(),KdPerawat.getText(),PembuatPernyataan.getText(), 
+                    NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),KdDokter.getText(),KdDokter1.getText(),PembuatPernyataan.getText(), 
                     AlamatPembuatPernyataan.getText(),Valid.SetTgl(TanggalLahir.getSelectedItem()+""),JKPembuatPernyataan.getSelectedItem().toString().substring(0,1), 
-                    HubunganDenganPasien.getSelectedItem().toString(),SaksiKeluarga.getText()
+                    HubunganDenganPasien.getSelectedItem().toString(),Alasan.getText()
                 })==true){
                 Sequel.menyimpan2("dpjp_ranap","?,?","Dokter",2,new String[]{TNoRw.getText(),KdDokter.getText()});
                 tabMode.addRow(new Object[]{
                     NoPenyataan.getText(),TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText().substring(0,1),
                     Valid.SetTgl(TglPernyataan.getSelectedItem()+""),PembuatPernyataan.getText(),AlamatPembuatPernyataan.getText(),
                     Valid.SetTgl(TanggalLahir.getSelectedItem()+""),JKPembuatPernyataan.getSelectedItem().toString().substring(0,1),
-                    HubunganDenganPasien.getSelectedItem().toString(),SaksiKeluarga.getText(),KdDokter.getText(),NmDokter.getText(),
-                    KdPerawat.getText(),NmPerawat.getText()
+                    HubunganDenganPasien.getSelectedItem().toString(),Alasan.getText(),KdDokter.getText(),NmDokter.getText(),
+                    KdDokter1.getText(),NmDokter1.getText()
                 });
                 LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
@@ -1003,7 +1009,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnSimpanActionPerformed(null);
         }else{
-            Valid.pindah(evt,SaksiKeluarga,BtnBatal);
+            Valid.pindah(evt,Alasan,BtnBatal);
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
 
@@ -1026,10 +1032,10 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(KdPerawat.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString())){
+                if(KdDokter1.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
+                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh Dokter yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1050,22 +1056,22 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         if(TNoRM.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Nama Pasien");
         }else if(NmDokter.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Dokter");
+            Valid.textKosong(BtnDokter,"Dokter Awal");
         }else if(PembuatPernyataan.getText().trim().equals("")){
             Valid.textKosong(PembuatPernyataan,"Pembuat Pernyataan");
-        }else if(NmPerawat.getText().trim().equals("")){
-            Valid.textKosong(NmPerawat,"Saksi II Petugas");
-        }else if(SaksiKeluarga.getText().trim().equals("")){
-            Valid.textKosong(SaksiKeluarga,"Saksi I Keluarga");
+        }else if(NmDokter1.getText().trim().equals("")){
+            Valid.textKosong(NmDokter1,"Dokter Pengganti");
+        }else if(Alasan.getText().trim().equals("")){
+            Valid.textKosong(Alasan,"Alasan");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(KdPerawat.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString())){
+                    if(KdDokter1.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
+                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh Dokter yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -1138,8 +1144,8 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saksi I Keluarga</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nip</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saksi II Petugas</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter 1</b></td>").
                                         append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
@@ -1206,8 +1212,8 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saksi I Keluarga</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nip</b></td>").
-                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saksi II Petugas</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter 1</b></td>").
                                         append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
@@ -1259,7 +1265,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                     case "Laporan 3 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(                             
-                                "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pembuat Pernyataan\";\"Alamat Pembuat Pernyataan\";\"Tgl.Lahir\";\"J.K.P.P.\";\"Hubungan\";\"Saksi I Keluarga\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Petugas\"\n"
+                                "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Pembuat Pernyataan\";\"Alamat Pembuat Pernyataan\";\"Tgl.Lahir\";\"J.K.P.P.\";\"Hubungan\";\"Saksi I Keluarga\";\"Kode Dokter\";\"Nama Dokter\";\"Kode Dokter 1\";\"Nama Dokter 1\"\n"
                             ); 
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").
@@ -1405,17 +1411,17 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         //Valid.pindah(evt,NoHPPenerima,UmurPenerima);
     }//GEN-LAST:event_JKPembuatPernyataanKeyPressed
 
-    private void BtnPerawatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPerawatActionPerformed
-        petugas.isCek();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
-        petugas.setVisible(true);
-    }//GEN-LAST:event_BtnPerawatActionPerformed
+    private void BtnDokter1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter1ActionPerformed
+        dokter1.isCek();
+        dokter1.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        dokter1.setLocationRelativeTo(internalFrame1);
+        dokter1.setAlwaysOnTop(false);
+        dokter1.setVisible(true);
+    }//GEN-LAST:event_BtnDokter1ActionPerformed
 
-    private void BtnPerawatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPerawatKeyPressed
+    private void BtnDokter1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDokter1KeyPressed
         //Valid.pindah(evt,UmurPenerima,SaksiKeluarga);
-    }//GEN-LAST:event_BtnPerawatKeyPressed
+    }//GEN-LAST:event_BtnDokter1KeyPressed
 
     private void NoPenyataanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoPenyataanKeyPressed
         //Valid.pindah(evt,TglPernyataan,Diagnosa);
@@ -1428,10 +1434,6 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private void AlamatPembuatPernyataanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlamatPembuatPernyataanKeyPressed
         //Valid.pindah(evt,PenerimaInformasi,NoHPPenerima);
     }//GEN-LAST:event_AlamatPembuatPernyataanKeyPressed
-
-    private void SaksiKeluargaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SaksiKeluargaKeyPressed
-        Valid.pindah(evt,BtnPerawat,BtnSimpan);
-    }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganDenganPasienItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganDenganPasienItemStateChanged
         if(HubunganDenganPasien.getSelectedIndex()==0){
@@ -1528,8 +1530,8 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                 param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),16).toString()+"\nID "+(finger2.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),15).toString():finger2)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
                 Valid.MyReportqry("rptSuratPernyataanMemilihDPJP.jasper","report","::[ Surat Pernyataan Memilih DPJP Rawat Inap ]::",
                     "select surat_pernyataan_memilih_dpjp.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,surat_pernyataan_memilih_dpjp.tanggal,surat_pernyataan_memilih_dpjp.pembuat_pernyataan,surat_pernyataan_memilih_dpjp.alamat_pembuat_pernyataan,pasien.umur,pasien.no_tlp,"+
-                    "surat_pernyataan_memilih_dpjp.tgl_lahir_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.jk_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.hubungan_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.saksi_keluarga,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.nip,petugas.nama from surat_pernyataan_memilih_dpjp inner join reg_periksa on surat_pernyataan_memilih_dpjp.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join dokter on dokter.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter inner join petugas on petugas.nip=surat_pernyataan_memilih_dpjp.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                    "surat_pernyataan_memilih_dpjp.tgl_lahir_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.jk_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.hubungan_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.alasan,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.kd_dokter1,dokter.nm_dokter from surat_pernyataan_memilih_dpjp inner join reg_periksa on surat_pernyataan_memilih_dpjp.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join dokter on dokter.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter inner join dokter on dokter as dr.kd_dokter1=surat_pernyataan_memilih_dpjp.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
                     "where surat_pernyataan_memilih_dpjp.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
             }
         }else{
@@ -1557,6 +1559,10 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         isForm();
     }//GEN-LAST:event_ChkInputActionPerformed
 
+    private void AlamatPembuatPernyataanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AlamatPembuatPernyataanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AlamatPembuatPernyataanActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1575,14 +1581,15 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox AlamatPembuatPernyataan;
+    private javax.swing.JTextArea Alasan;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
     private widget.Button BtnDokter;
+    private widget.Button BtnDokter1;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
-    private widget.Button BtnPerawat;
     private widget.Button BtnPrint;
     private widget.Button BtnPrint1;
     private widget.Button BtnRefreshPhoto1;
@@ -1598,18 +1605,17 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private widget.ComboBox JKPembuatPernyataan;
     private widget.TextBox Jk;
     private widget.TextBox KdDokter;
-    private widget.TextBox KdPerawat;
+    private widget.TextBox KdDokter1;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.editorpane LoadHTML2;
     private widget.editorpane LoadHTML3;
     private widget.TextBox NmDokter;
-    private widget.TextBox NmPerawat;
+    private widget.TextBox NmDokter1;
     private widget.TextBox NoPenyataan;
     private widget.PanelBiasa PanelAccor;
     private javax.swing.JPanel PanelInput;
     private widget.TextBox PembuatPernyataan;
-    private widget.TextBox SaksiKeluarga;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll5;
     private widget.ScrollPane Scroll6;
@@ -1640,6 +1646,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private widget.Label jLabel8;
     private widget.Label jLabel9;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator14;
     private javax.swing.JSeparator jSeparator3;
@@ -1659,22 +1666,22 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                         "select surat_pernyataan_memilih_dpjp.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,"+
                         "surat_pernyataan_memilih_dpjp.tanggal,surat_pernyataan_memilih_dpjp.pembuat_pernyataan,surat_pernyataan_memilih_dpjp.alamat_pembuat_pernyataan,"+
                         "surat_pernyataan_memilih_dpjp.tgl_lahir_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.jk_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.hubungan_pembuat_pernyataan,"+
-                        "surat_pernyataan_memilih_dpjp.saksi_keluarga,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.nip,petugas.nama "+
+                        "surat_pernyataan_memilih_dpjp.alasan,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.kd_dokter1,dr.nm_dokter "+
                         "from surat_pernyataan_memilih_dpjp inner join reg_periksa on surat_pernyataan_memilih_dpjp.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter "+
-                        "inner join petugas on petugas.nip=surat_pernyataan_memilih_dpjp.nip where "+
+                        "inner join dokter  as dr on dr.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter1 where "+
                         "surat_pernyataan_memilih_dpjp.tanggal between ? and ? order by surat_pernyataan_memilih_dpjp.tanggal");
             }else{
                 ps=koneksi.prepareStatement(
                         "select surat_pernyataan_memilih_dpjp.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,"+
                         "surat_pernyataan_memilih_dpjp.tanggal,surat_pernyataan_memilih_dpjp.pembuat_pernyataan,surat_pernyataan_memilih_dpjp.alamat_pembuat_pernyataan,"+
                         "surat_pernyataan_memilih_dpjp.tgl_lahir_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.jk_pembuat_pernyataan,surat_pernyataan_memilih_dpjp.hubungan_pembuat_pernyataan,"+
-                        "surat_pernyataan_memilih_dpjp.saksi_keluarga,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.nip,petugas.nama "+
+                        "surat_pernyataan_memilih_dpjp.alasan,surat_pernyataan_memilih_dpjp.kd_dokter,dokter.nm_dokter,surat_pernyataan_memilih_dpjp.kd_dokter1,dr.nm_dokter "+
                         "from surat_pernyataan_memilih_dpjp inner join reg_periksa on surat_pernyataan_memilih_dpjp.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter "+
-                        "inner join petugas on petugas.nip=surat_pernyataan_memilih_dpjp.nip where "+
+                        "inner join dokter as dr on dr.kd_dokter=surat_pernyataan_memilih_dpjp.kd_dokter1 where "+
                         "surat_pernyataan_memilih_dpjp.tanggal between ? and ? and (surat_pernyataan_memilih_dpjp.no_pernyataan like ? or reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                         "surat_pernyataan_memilih_dpjp.kd_dokter like ? or dokter.nm_dokter like ?) order by surat_pernyataan_memilih_dpjp.tanggal");
             }
@@ -1698,7 +1705,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("no_pernyataan"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),rs.getString("jk"),rs.getString("tanggal"),
                         rs.getString("pembuat_pernyataan"),rs.getString("alamat_pembuat_pernyataan"),rs.getString("tgl_lahir_pembuat_pernyataan"),rs.getString("jk_pembuat_pernyataan"),
-                        rs.getString("hubungan_pembuat_pernyataan"),rs.getString("saksi_keluarga"),rs.getString("kd_dokter"),rs.getString("nm_dokter"),rs.getString("nip"),rs.getString("nama")                
+                        rs.getString("hubungan_pembuat_pernyataan"),rs.getString("alasan"),rs.getString("kd_dokter"),rs.getString("nm_dokter"),rs.getString("kd_dokter1"),rs.getString("dr.nm_dokter")                
                     });
                 }
             } catch (Exception e) {
@@ -1726,7 +1733,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         AlamatPembuatPernyataan.setText("");
         TanggalLahir.setDate(new Date());
         JKPembuatPernyataan.setSelectedIndex(0);
-        SaksiKeluarga.setText("");
+        Alasan.setText("");
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_pernyataan_memilih_dpjp.no_pernyataan,3),signed)),0) from surat_pernyataan_memilih_dpjp where surat_pernyataan_memilih_dpjp.tanggal='"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+"' ",
                 "DPJP"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
         NoPenyataan.requestFocus();
@@ -1748,7 +1755,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                 JKPembuatPernyataan.setSelectedIndex(1);
             }
             HubunganDenganPasien.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            SaksiKeluarga.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            Alasan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             Valid.SetTgl2(TglPernyataan,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
@@ -1810,13 +1817,13 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         BtnEdit.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
         BtnEdit.setEnabled(akses.getsurat_pernyataan_memilih_dpjp());
         if(akses.getjml2()>=1){
-            KdPerawat.setEditable(false);
-            BtnPerawat.setEnabled(false);
-            KdPerawat.setText(akses.getkode());
-            NmPerawat.setText(petugas.tampil3(akses.getkode()));
-            if(NmPerawat.getText().equals("")){
-                KdPerawat.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan Petugas...!!");
+            KdDokter1.setEditable(false);
+            BtnDokter1.setEnabled(false);
+            KdDokter1.setText(akses.getkode());
+            NmDokter1.setText(dokter1.tampil3(akses.getkode()));
+            if(NmDokter1.getText().equals("")){
+                KdDokter1.setText("");
+                JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
             }
         }            
     }
@@ -1834,11 +1841,11 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("surat_pernyataan_memilih_dpjp","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,kd_dokter=?,nip=?,pembuat_pernyataan=?,alamat_pembuat_pernyataan=?,"+
-            "tgl_lahir_pembuat_pernyataan=?,jk_pembuat_pernyataan=?,hubungan_pembuat_pernyataan=?,saksi_keluarga=?",12,new String[]{
-            NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),KdDokter.getText(),KdPerawat.getText(),PembuatPernyataan.getText(), 
+        if(Sequel.mengedittf("surat_pernyataan_memilih_dpjp","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,kd_dokter=?,kd_dokter1=?,pembuat_pernyataan=?,alamat_pembuat_pernyataan=?,"+
+            "tgl_lahir_pembuat_pernyataan=?,jk_pembuat_pernyataan=?,hubungan_pembuat_pernyataan=?,kd_dokter1=?",12,new String[]{
+            NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),KdDokter.getText(),KdDokter1.getText(),PembuatPernyataan.getText(), 
                     AlamatPembuatPernyataan.getText(),Valid.SetTgl(TanggalLahir.getSelectedItem()+""),JKPembuatPernyataan.getSelectedItem().toString().substring(0,1), 
-                    HubunganDenganPasien.getSelectedItem().toString(),SaksiKeluarga.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+                    HubunganDenganPasien.getSelectedItem().toString(),Alasan.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             Sequel.queryu2("delete from dpjp_ranap where no_rawat=? and kd_dokter=?",2,new String[]{TNoRw.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),13).toString()});
             Sequel.menyimpan2("dpjp_ranap","?,?","Dokter",2,new String[]{TNoRw.getText(),KdDokter.getText()});
@@ -1854,11 +1861,11 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
             tbObat.setValueAt(Valid.SetTgl(TanggalLahir.getSelectedItem()+""),tbObat.getSelectedRow(),9);
             tbObat.setValueAt(JKPembuatPernyataan.getSelectedItem().toString().substring(0,1),tbObat.getSelectedRow(),10);
             tbObat.setValueAt(HubunganDenganPasien.getSelectedItem().toString(),tbObat.getSelectedRow(),11);
-            tbObat.setValueAt(SaksiKeluarga.getText(),tbObat.getSelectedRow(),12);
+            tbObat.setValueAt(Alasan.getText(),tbObat.getSelectedRow(),12);
             tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),13);
             tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),14);
-            tbObat.setValueAt(KdPerawat.getText(),tbObat.getSelectedRow(),15);
-            tbObat.setValueAt(NmPerawat.getText(),tbObat.getSelectedRow(),16);
+            tbObat.setValueAt(KdDokter1.getText(),tbObat.getSelectedRow(),15);
+            tbObat.setValueAt(NmDokter1.getText(),tbObat.getSelectedRow(),16);
             emptTeks();
         }
     }

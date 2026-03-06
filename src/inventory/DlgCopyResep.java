@@ -469,7 +469,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     " from resep_obat inner join reg_periksa inner join pasien inner join dokter on resep_obat.no_rawat=reg_periksa.no_rawat  "+
                     " and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and resep_obat.kd_dokter=dokter.kd_dokter where "+
                     " resep_obat.tgl_peresepan<>'0000-00-00' and resep_obat.tgl_peresepan between ? and ? and pasien.no_rkm_medis=? "+
-                    (TAMPILKANCOPYRESEPDOKTERLAIN.equals("no")?"and resep_obat.kd_dokter=?":"")+
+                    ("no".equals(TAMPILKANCOPYRESEPDOKTERLAIN)?"and resep_obat.kd_dokter=?":"")+
                     " order by resep_obat.tgl_perawatan,resep_obat.jam desc");
             }else{
                 ps=koneksi.prepareStatement("select resep_obat.no_resep,resep_obat.tgl_peresepan,resep_obat.jam_peresepan,"+
@@ -478,7 +478,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     " from resep_obat inner join reg_periksa inner join pasien inner join dokter on resep_obat.no_rawat=reg_periksa.no_rawat  "+
                     " and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and resep_obat.kd_dokter=dokter.kd_dokter where "+
                     " resep_obat.tgl_peresepan<>'0000-00-00' and pasien.no_rkm_medis=? "+
-                    (TAMPILKANCOPYRESEPDOKTERLAIN.equals("no")?"and resep_obat.kd_dokter=?":"")+
+                    ("no".equals(TAMPILKANCOPYRESEPDOKTERLAIN)?"and resep_obat.kd_dokter=?":"")+
                     " order by resep_obat.tgl_perawatan,resep_obat.jam desc");
             }
             try{
@@ -486,12 +486,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                     ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
                     ps.setString(3,norm);
-                    if(TAMPILKANCOPYRESEPDOKTERLAIN.equals("no")){
+                    if("no".equals(TAMPILKANCOPYRESEPDOKTERLAIN)){
                         ps.setString(4,kddokter);
                     }
                 }else{
                     ps.setString(1,norm);
-                    if(TAMPILKANCOPYRESEPDOKTERLAIN.equals("no")){
+                    if("no".equals(TAMPILKANCOPYRESEPDOKTERLAIN)){
                         ps.setString(2,kddokter);
                     }
                 }                

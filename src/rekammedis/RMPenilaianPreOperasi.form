@@ -80,18 +80,8 @@
   <SubComponents>
     <Container class="widget.InternalFrame" name="internalFrame1">
       <Properties>
-        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-            <TitledBorder title="::[ Pengkajian Pre Operasi ]::">
-              <Border PropertyName="innerBorder" info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                <LineBorder>
-                  <Color PropertyName="color" blue="eb" green="f5" red="f0" type="rgb"/>
-                </LineBorder>
-              </Border>
-              <Font PropertyName="font" name="Tahoma" size="11" style="0"/>
-              <Color PropertyName="color" blue="32" green="32" red="32" type="rgb"/>
-            </TitledBorder>
-          </Border>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+          <Connection code="javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), &quot;::[ Asesmen Pra Operasi ]::&quot;, javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font(&quot;Tahoma&quot;, 0, 11), new java.awt.Color(50, 50, 50))" type="code"/>
         </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Tahoma" size="12" style="2"/>
@@ -547,33 +537,10 @@
                             </Constraint>
                           </Constraints>
                         </Component>
-                        <Component class="widget.Tanggal" name="TglAsuhan">
-                          <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="32" green="46" red="32" type="rgb"/>
-                            </Property>
-                            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="1">
-                                <StringItem index="0" value="10-04-2025 18:58:50"/>
-                              </StringArray>
-                            </Property>
-                            <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy HH:mm:ss"/>
-                            <Property name="name" type="java.lang.String" value="TglAsuhan" noResource="true"/>
-                            <Property name="opaque" type="boolean" value="false"/>
-                          </Properties>
-                          <Events>
-                            <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="TglAsuhanKeyPressed"/>
-                          </Events>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="594" y="40" width="130" height="23"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
                         <Component class="widget.Label" name="jLabel109">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="I. Ringkasan Klinik :"/>
+                            <Property name="text" type="java.lang.String" value="I. Indikasi Tindakan Bedah :"/>
                             <Property name="name" type="java.lang.String" value="jLabel109" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -619,7 +586,7 @@
                         <Component class="widget.Label" name="jLabel110">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="II. Pemeriksaan Fisik :"/>
+                            <Property name="text" type="java.lang.String" value="II. Rencana Tindakan Bedah :"/>
                             <Property name="name" type="java.lang.String" value="jLabel110" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -688,7 +655,7 @@
                         <Component class="widget.Label" name="jLabel111">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="III. Pemeriksaan Diagnostik :"/>
+                            <Property name="text" type="java.lang.String" value="III. Prosedur Tindakan Bedah :"/>
                             <Property name="name" type="java.lang.String" value="jLabel111" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -757,7 +724,7 @@
                         <Component class="widget.Label" name="jLabel112">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="IV. Diagnosa Pre Operasi :"/>
+                            <Property name="text" type="java.lang.String" value="IV. Alternative Lain :"/>
                             <Property name="name" type="java.lang.String" value="jLabel112" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -826,12 +793,12 @@
                         <Component class="widget.Label" name="jLabel113">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="V. Rencana Tindakan Bedah :"/>
+                            <Property name="text" type="java.lang.String" value="V. Resiko/Komplikasi dan Kemungkinan Pendarahan Intra Operasi :"/>
                             <Property name="name" type="java.lang.String" value="jLabel113" noResource="true"/>
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="10" y="430" width="190" height="23"/>
+                              <AbsoluteConstraints x="10" y="430" width="380" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -895,7 +862,7 @@
                         <Component class="widget.Label" name="jLabel114">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="VI. Hal-hal Yang Perlu Dipersiapkan :"/>
+                            <Property name="text" type="java.lang.String" value="VI. Diagnosa Pre Operasi :"/>
                             <Property name="name" type="java.lang.String" value="jLabel114" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -964,7 +931,7 @@
                         <Component class="widget.Label" name="jLabel115">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="VII. Terapi Pre Operasi :"/>
+                            <Property name="text" type="java.lang.String" value="VII. Pemantauan Khusus pada Tindakan :"/>
                             <Property name="name" type="java.lang.String" value="jLabel115" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1114,24 +1081,6 @@
                         </Property>
                       </Properties>
                     </Component>
-                    <Component class="widget.Tanggal" name="DTPCari1">
-                      <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="32" green="46" red="32" type="rgb"/>
-                        </Property>
-                        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="1">
-                            <StringItem index="0" value="10-04-2025"/>
-                          </StringArray>
-                        </Property>
-                        <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
-                        <Property name="name" type="java.lang.String" value="DTPCari1" noResource="true"/>
-                        <Property name="opaque" type="boolean" value="false"/>
-                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[90, 23]"/>
-                        </Property>
-                      </Properties>
-                    </Component>
                     <Component class="widget.Label" name="jLabel21">
                       <Properties>
                         <Property name="horizontalAlignment" type="int" value="0"/>
@@ -1139,24 +1088,6 @@
                         <Property name="name" type="java.lang.String" value="jLabel21" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[23, 23]"/>
-                        </Property>
-                      </Properties>
-                    </Component>
-                    <Component class="widget.Tanggal" name="DTPCari2">
-                      <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="32" green="46" red="32" type="rgb"/>
-                        </Property>
-                        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="1">
-                            <StringItem index="0" value="10-04-2025"/>
-                          </StringArray>
-                        </Property>
-                        <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
-                        <Property name="name" type="java.lang.String" value="DTPCari2" noResource="true"/>
-                        <Property name="opaque" type="boolean" value="false"/>
-                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                          <Dimension value="[90, 23]"/>
                         </Property>
                       </Properties>
                     </Component>

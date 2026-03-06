@@ -4257,8 +4257,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[M]SOAP Ranap Anggota POLRI",soap_ranap_polri});
         }
 
-        if("[M]Catatan Observasi IGD".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[M]Catatan Observasi IGD",catatan_observasi_igd});
+        if("[M]Observasi Pasien Selama Proses Merujuk".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Observasi Pasien Selama Proses Merujuk",catatan_observasi_igd});
         }
 
         if("[M]Catatan Observasi Ranap".toLowerCase().contains(TCari.getText().toLowerCase())){

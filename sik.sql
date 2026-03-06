@@ -34049,7 +34049,17 @@ CREATE TABLE `surat_hamil` (
   `no_surat` varchar(20) NOT NULL,
   `no_rawat` varchar(17) NOT NULL,
   `tanggalperiksa` date NOT NULL,
-  `hasilperiksa` enum('tidak ditemukan tanda-tanda kehamilan','ditemukan tanda-tanda kehamilan') NOT NULL,
+  `untuk_dilakukan` varchar(200) DEFAULT NULL,
+  `terhadap` varchar(200) DEFAULT NULL,
+  `nama` varchar(150) DEFAULT NULL,
+  `ttl_umur_jk` varchar(120) DEFAULT NULL,
+  `kamar` varchar(120) DEFAULT NULL,
+  `kd_dokter` varchar(20) DEFAULT NULL,
+  `nm_dokter` varchar(150) DEFAULT NULL,
+  `nip_pegawai` varchar(20) DEFAULT NULL,
+  `nm_pegawai` varchar(150) DEFAULT NULL,
+  `keluarga_pasien` varchar(150) DEFAULT NULL,
+  `saksi_pasien` varchar(150) DEFAULT NULL,
   PRIMARY KEY (`no_surat`),
   KEY `no_rawat` (`no_rawat`),
   CONSTRAINT `surat_hamil_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -34062,8 +34072,75 @@ CREATE TABLE `surat_hamil` (
 
 LOCK TABLES `surat_hamil` WRITE;
 /*!40000 ALTER TABLE `surat_hamil` DISABLE KEYS */;
-INSERT INTO `surat_hamil` VALUES ('SKH20250630001','2025/06/30/000004','2025-06-30','tidak ditemukan tanda-tanda kehamilan');
+INSERT INTO surat_hamil VALUES ('SKH20250630001','2025/06/30/000004','2025-06-30','Persetujuan tindakan medik','pasien','NAMA PASIEN','30-06-1990 / 35 Th / Laki-laki','-','D0001','Nama Dokter','P0001','Nama Pegawai','Keluarga Pasien','Saksi Pasien');
 /*!40000 ALTER TABLE `surat_hamil` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `surat_second_opinion`
+--
+
+DROP TABLE IF EXISTS `surat_second_opinion`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `surat_second_opinion` (
+  `no_surat` varchar(20) NOT NULL,
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggalperiksa` date NOT NULL,
+  `diagnosa` varchar(200) DEFAULT NULL,
+  `rumah_sakit_peminjam` varchar(200) DEFAULT NULL,
+  `untuk_keperluan` text DEFAULT NULL,
+  `tanggung_jawab` varchar(30) DEFAULT NULL,
+  `peminjam` varchar(150) DEFAULT NULL,
+  `nip_petugas_pemberi` varchar(20) DEFAULT NULL,
+  `petugas_pemberi` varchar(150) DEFAULT NULL,
+  `nip_petugas_penerima` varchar(20) DEFAULT NULL,
+  `petugas_penerima` varchar(150) DEFAULT NULL,
+  PRIMARY KEY (`no_surat`),
+  KEY `no_rawat` (`no_rawat`),
+  CONSTRAINT `surat_second_opinion_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+
+--
+--
+-- Table structure for table surat_penolakan_rawat_inap
+--
+
+DROP TABLE IF EXISTS surat_penolakan_rawat_inap;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE surat_penolakan_rawat_inap (
+  no_surat varchar(20) NOT NULL,
+  no_rawat varchar(17) NOT NULL,
+  tanggal date NOT NULL,
+  untuk_keperluan text DEFAULT NULL,
+  nip_saksi_rs varchar(20) DEFAULT NULL,
+  saksi_rs varchar(150) DEFAULT NULL,
+  kd_dokter varchar(20) DEFAULT NULL,
+  nm_dokter varchar(150) DEFAULT NULL,
+  PRIMARY KEY (no_surat),
+  KEY no_rawat (no_rawat),
+  CONSTRAINT surat_penolakan_rawat_inap_ibfk_1 FOREIGN KEY (no_rawat) REFERENCES reg_periksa (no_rawat) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table surat_penolakan_rawat_inap
+--
+
+LOCK TABLES surat_penolakan_rawat_inap WRITE;
+/*!40000 ALTER TABLE surat_penolakan_rawat_inap DISABLE KEYS */;
+/*!40000 ALTER TABLE surat_penolakan_rawat_inap ENABLE KEYS */;
+UNLOCK TABLES;
+-- Dumping data for table `surat_second_opinion`
+--
+
+LOCK TABLES `surat_second_opinion` WRITE;
+/*!40000 ALTER TABLE `surat_second_opinion` DISABLE KEYS */;
+/*!40000 ALTER TABLE `surat_second_opinion` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -34074,7 +34151,6 @@ DROP TABLE IF EXISTS `surat_indeks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `surat_indeks` (
-  `kd` varchar(5) NOT NULL,
   `indeks` varchar(50) NOT NULL,
   PRIMARY KEY (`kd`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -41153,3 +41229,73 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2025-09-24  9:17:56
+
+--
+-- Table structure for table `antrisurat_edukasi_komunikasi_pasien_rujukan`
+--
+DROP TABLE IF EXISTS `antrisurat_edukasi_komunikasi_pasien_rujukan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `antrisurat_edukasi_komunikasi_pasien_rujukan` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `bukti_surat_edukasi_komunikasi_pasien_rujukan`
+--
+DROP TABLE IF EXISTS `bukti_surat_edukasi_komunikasi_pasien_rujukan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `bukti_surat_edukasi_komunikasi_pasien_rujukan` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `photo` varchar(500) DEFAULT NULL,
+  PRIMARY KEY (`no_rawat`,`tanggal`),
+  CONSTRAINT `bukti_surat_edukasi_komunikasi_pasien_rujukan_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `surat_edukasi_komunikasi_pasien_rujukan`
+--
+DROP TABLE IF EXISTS `surat_edukasi_komunikasi_pasien_rujukan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `surat_edukasi_komunikasi_pasien_rujukan` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nik` varchar(20) NOT NULL,
+  `materi_edukasi` varchar(1000) DEFAULT NULL,
+  `keterangan` varchar(50) DEFAULT NULL,
+  `diberikan_pada` enum('Pasien','Keluarga','Lain-lain') NOT NULL,
+  `keterangan_diberikan_pada` varchar(40) NOT NULL,
+  `lama_edukasi` varchar(10) DEFAULT NULL,
+  `metode_edukasi` enum('Ceramah','Diskusi','Demonstrasi') DEFAULT NULL,
+  `hasil_verifikasi` enum('Sudah Mengerti','Re-Edukasi','Re-Demonstrasi') DEFAULT NULL,
+  `status` enum('Awal','Ulang') DEFAULT NULL,
+  PRIMARY KEY (`no_rawat`,`tanggal`),
+  KEY `nik` (`nik`),
+  CONSTRAINT `surat_edukasi_komunikasi_pasien_rujukan_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `surat_edukasi_komunikasi_pasien_rujukan_ibfk_2` FOREIGN KEY (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `surat_edukasi_komunikasi_pasien_rujukan` (revised without materi/keterangan/kepada/lama/metode/status/hasil)
+--
+DROP TABLE IF EXISTS `surat_edukasi_komunikasi_pasien_rujukan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `surat_edukasi_komunikasi_pasien_rujukan` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nik` varchar(20) NOT NULL,
+  `keterangan_diberikan_pada` varchar(40) NOT NULL,
+  PRIMARY KEY (`no_rawat`,`tanggal`),
+  KEY `nik` (`nik`),
+  CONSTRAINT `surat_edukasi_komunikasi_pasien_rujukan_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `surat_edukasi_komunikasi_pasien_rujukan_ibfk_2` FOREIGN KEY (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
