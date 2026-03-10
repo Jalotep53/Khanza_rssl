@@ -4780,7 +4780,53 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TNoRw.setText(norwt);
         TNoRM.setText(norm);
         TPasien.setText(namapasien);
-        TCari.setText(norwt);   
+        TCari.setText(norwt);
+        autoIsiTriaseDariPemeriksaanRalan();
+    }
+    
+    private void autoIsiTriaseDariPemeriksaanRalan() {
+        PreparedStatement ps4=null;
+        ResultSet rs4=null;
+        try {
+            ps4=koneksi.prepareStatement(
+                    "select pemeriksaan_ralan.tensi,pemeriksaan_ralan.nadi,pemeriksaan_ralan.respirasi,pemeriksaan_ralan.suhu_tubuh,"+
+                    "pemeriksaan_ralan.spo2,pemeriksaan_ralan.keluhan "+
+                    "from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=? "+
+                    "order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc limit 1");
+            ps4.setString(1,TNoRw.getText());
+            rs4=ps4.executeQuery();
+            if(rs4.next()){
+                if(rs4.getString("suhu_tubuh")!=null){
+                    PrimerSuhu.setText(rs4.getString("suhu_tubuh"));
+                    SekunderSuhu.setText(rs4.getString("suhu_tubuh"));
+                }
+                if(rs4.getString("tensi")!=null){
+                    PrimerTensi.setText(rs4.getString("tensi"));
+                    SekunderTensi.setText(rs4.getString("tensi"));
+                }
+                if(rs4.getString("nadi")!=null){
+                    PrimerNadi.setText(rs4.getString("nadi"));
+                    SekunderNadi.setText(rs4.getString("nadi"));
+                }
+                if(rs4.getString("spo2")!=null){
+                    PrimerSaturasi.setText(rs4.getString("spo2"));
+                    SekunderSaturasi.setText(rs4.getString("spo2"));
+                }
+                if(rs4.getString("respirasi")!=null){
+                    PrimerRespirasi.setText(rs4.getString("respirasi"));
+                    SekunderRespirasi.setText(rs4.getString("respirasi"));
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        } finally{
+            try{
+                if(rs4!=null){rs4.close();}
+                if(ps4!=null){ps4.close();}
+            } catch (Exception ex){
+                System.out.println("Notif : "+ex);
+            }
+        }
     }
     
     public void tampilPemeriksaan() {        

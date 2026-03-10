@@ -999,6 +999,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MnRingkasanMasukKeluar = new javax.swing.JMenuItem();
         MnSuratPerintahRawatInap = new javax.swing.JMenuItem();
         MnGeneralConsentRanap = new javax.swing.JMenuItem();
+        MnRiwayatMasukKeluarRawatInap = new javax.swing.JMenuItem();
         MnGelang = new javax.swing.JMenu();
         MnLabelTracker = new javax.swing.JMenuItem();
         MnLabelTracker1 = new javax.swing.JMenuItem();
@@ -3536,6 +3537,21 @@ public class DlgKamarInap extends javax.swing.JDialog {
         });
         MnLaporan.add(MnGeneralConsentRanap);
 
+        MnRiwayatMasukKeluarRawatInap.setBackground(new java.awt.Color(255, 255, 254));
+        MnRiwayatMasukKeluarRawatInap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnRiwayatMasukKeluarRawatInap.setForeground(new java.awt.Color(50, 50, 50));
+        MnRiwayatMasukKeluarRawatInap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnRiwayatMasukKeluarRawatInap.setText("Riwayat Masuk Keluar Rawat Inap");
+        MnRiwayatMasukKeluarRawatInap.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRiwayatMasukKeluarRawatInap.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRiwayatMasukKeluarRawatInap.setName("MnRiwayatMasukKeluarRawatInap"); // NOI18N
+        MnRiwayatMasukKeluarRawatInap.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnRiwayatMasukKeluarRawatInap.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnRiwayatMasukKeluarRawatInapActionPerformed(evt);
+            }
+        });
+
         jPopupMenu1.add(MnLaporan);
         
         MnSuratSurat.setBackground(new java.awt.Color(255, 255, 254));
@@ -3606,6 +3622,22 @@ public class DlgKamarInap extends javax.swing.JDialog {
             }
         });
         MnSuratSurat.add(MnGeneralConsentRanapSurat);
+        
+        javax.swing.JMenuItem MnRiwayatMasukKeluarRawatInap = new javax.swing.JMenuItem();
+        MnRiwayatMasukKeluarRawatInap.setBackground(new java.awt.Color(255, 255, 254));
+        MnRiwayatMasukKeluarRawatInap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnRiwayatMasukKeluarRawatInap.setForeground(new java.awt.Color(50, 50, 50));
+        MnRiwayatMasukKeluarRawatInap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnRiwayatMasukKeluarRawatInap.setText("General Consent Ranap");
+        MnRiwayatMasukKeluarRawatInap.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRiwayatMasukKeluarRawatInap.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRiwayatMasukKeluarRawatInap.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnRiwayatMasukKeluarRawatInap.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnRiwayatMasukKeluarRawatInapActionPerformed(evt);
+            }
+        });
+        MnSuratSurat.add(MnRiwayatMasukKeluarRawatInap);
 
         MnLembarPemberianInformasi.setBackground(new java.awt.Color(255, 255, 254));
         MnLembarPemberianInformasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -12534,7 +12566,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }
 }   
     
-    private void MnGeneralConsentRanapActionPerformed(java.awt.event.ActionEvent evt) {                                                      
+private void MnGeneralConsentRanapActionPerformed(java.awt.event.ActionEvent evt) {                                                      
     if (tbKamIn.getSelectedRow() != -1) {
 
         String no_rawat = tbKamIn.getValueAt(
@@ -12552,6 +12584,20 @@ public class DlgKamarInap extends javax.swing.JDialog {
         JOptionPane.showMessageDialog(null, "Silakan pilih data pasien terlebih dahulu.");
     }
 }
+
+    private void MnRiwayatMasukKeluarRawatInapActionPerformed(java.awt.event.ActionEvent evt) {
+        if (tbKamIn.getSelectedRow() != -1) {
+            String no_rawat = tbKamIn.getValueAt(tbKamIn.getSelectedRow(), 0).toString();
+            try {
+                String url = "http://192.168.100.161/klinik2/RSUSintLucia/RingkasanRiwayatMasukDanKeluaRwaratInap.php?no_rawat=" + no_rawat;
+                java.awt.Desktop.getDesktop().browse(java.net.URI.create(url));
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Gagal membuka link: " + e.getMessage());
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Silakan pilih data pasien terlebih dahulu.");
+        }
+    }
 
     private void MnBuktiPelayananBPJSActionPerformed(java.awt.event.ActionEvent evt) {
         if (tbKamIn.getSelectedRow() != -1) {
@@ -19313,6 +19359,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private javax.swing.JMenuItem MnPersetujuanPenundaanPelayanan;
     private javax.swing.JMenuItem MnPersetujuanUmum;
     private javax.swing.JMenuItem MnBuktiPelayananBPJS;
+    private javax.swing.JMenuItem MnRiwayatMasukKeluarRawatInap;
     private javax.swing.JMenuItem MnPulangAtasPermintaanSendiri;
     private javax.swing.JMenu MnRMFarmasi;
     private javax.swing.JMenu MnRMHCU;
@@ -19327,6 +19374,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private javax.swing.JMenuItem MnReturJual;
     private javax.swing.JMenuItem MnRincianObat;
     private javax.swing.JMenuItem MnRingkasanMasukKeluar;
+    private javax.swing.JMenuItem MniwayatMasukKeluarRawatInap;
     private javax.swing.JMenuItem MnSuratPerintahRawatInap;
     private javax.swing.JMenuItem MnGeneralConsentRanap;
     private javax.swing.JMenuItem MnGeneralConsentRalan;
@@ -20868,6 +20916,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         MnDataRM.add(MnDiagnosa);
         MnDataRM.add(MnGizi);
         MnDataRM.add(MnTransferAntarRuang);
+        MnDataRM.add(MnRiwayatMasukKeluarRawatInap);
         MnDataRM.add(MnPerencanaanPemulangan);
         MnDataRM.add(MnEdukasi);
         MnDataRM.add(ppResume);

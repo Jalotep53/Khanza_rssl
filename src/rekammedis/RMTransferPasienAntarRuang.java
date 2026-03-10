@@ -2589,6 +2589,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                     TPasien.setText(rs.getString("nm_pasien"));
                     Jk.setText(rs.getString("jk"));
                     TglLahir.setText(rs.getString("tgl_lahir"));
+                    autoIsiTandaVitalSebelumTransferDariPemeriksaanRalan();
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2602,6 +2603,39 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         } catch (Exception e) {
             System.out.println("Notif : "+e);
+        }
+    }
+    
+    private void autoIsiTandaVitalSebelumTransferDariPemeriksaanRalan() {
+        PreparedStatement ps2=null;
+        ResultSet rs2=null;
+        try {
+            ps2=koneksi.prepareStatement(
+                    "select pemeriksaan_ralan.tensi,pemeriksaan_ralan.nadi,pemeriksaan_ralan.respirasi,pemeriksaan_ralan.spo2,"+
+                    "pemeriksaan_ralan.suhu_tubuh,pemeriksaan_ralan.kesadaran "+
+                    "from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=? "+
+                    "order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc limit 1");
+            ps2.setString(1,TNoRw.getText());
+            rs2=ps2.executeQuery();
+            if(rs2.next()){
+                if(rs2.getString("tensi")!=null){TDSebelumTransfer.setText(rs2.getString("tensi"));}
+                if(rs2.getString("nadi")!=null){NadiSebelumTransfer.setText(rs2.getString("nadi"));}
+                if(rs2.getString("respirasi")!=null){RRSebelumTransfer.setText(rs2.getString("respirasi"));}
+                if(rs2.getString("spo2")!=null){SpO2SebelumTransfer.setText(rs2.getString("spo2"));}
+                if(rs2.getString("suhu_tubuh")!=null){SuhuSebelumTransfer.setText(rs2.getString("suhu_tubuh"));}
+                if((rs2.getString("kesadaran")!=null)&&(!rs2.getString("kesadaran").equals(""))){
+                    KeadaanUmumSebelumTransfer.setSelectedItem(rs2.getString("kesadaran"));
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        } finally{
+            try{
+                if(rs2!=null){rs2.close();}
+                if(ps2!=null){ps2.close();}
+            } catch (Exception ex){
+                System.out.println("Notif : "+ex);
+            }
         }
     }
  

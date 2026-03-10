@@ -934,6 +934,7 @@ import rekammedis.RMDataResumePasienRanap;
 import rekammedis.RMDataSkriningGiziLanjut;
 import rekammedis.RMDeteksiDiniCorona;
 import rekammedis.RMEdukasiPasienKeluargaRawatJalan;
+import rekammedis.RMRujukanPasienKeluarRumahSakit;
 import rekammedis.RMHasilEndoskopiFaringLaring;
 import rekammedis.RMHasilEndoskopiHidung;
 import rekammedis.RMHasilEndoskopiTelinga;
@@ -1113,6 +1114,8 @@ import surat.SuratKeteranganCovid;
 import surat.SuratKeteranganLayakTerbang;
 import surat.SuratKeteranganRawatInap;
 import surat.SuratKeteranganSehat;
+import surat.SuratBuktiPelayananBPJS;
+import surat.SuratPerintahRawatInap;
 import surat.SuratKewaspadaanKesehatan;
 import surat.SuratKlasifikasi;
 import surat.SuratMap;
@@ -17684,6 +17687,28 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnSuratPerintahRawatInapActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SuratPerintahRawatInap form=new SuratPerintahRawatInap(this,false);
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnBuktiPelayananBPJSActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SuratBuktiPelayananBPJS form=new SuratBuktiPelayananBPJS(this,false);
+        form.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
     private void btnSuratKeteranganSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -22374,6 +22399,19 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnRujukanPasienKeluarRumahSakitActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        RMRujukanPasienKeluarRumahSakit aplikasi=new RMRujukanPasienKeluarRumahSakit(this,false);
+        aplikasi.isCek();
+        aplikasi.emptTeks();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnSuratPengantarAmbulanceActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -22403,6 +22441,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnPenolakanRujukan.setName("btnPenolakanRujukan");
         btnPenolakanRujukan.setPreferredSize(new java.awt.Dimension(200, 90));
         btnPenolakanRujukan.addActionListener(this::btnPenolakanRujukanActionPerformed);
+
+        btnRujukanPasienKeluarRumahSakit = new widget.ButtonBig();
+        btnRujukanPasienKeluarRumahSakit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/11211449_book_library_learning_knowledge_education_icon.png")));
+        btnRujukanPasienKeluarRumahSakit.setText("Rujukan Pasien Keluar Rumah Sakit");
+        btnRujukanPasienKeluarRumahSakit.setIconTextGap(0);
+        btnRujukanPasienKeluarRumahSakit.setName("btnRujukanPasienKeluarRumahSakit");
+        btnRujukanPasienKeluarRumahSakit.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRujukanPasienKeluarRumahSakit.addActionListener(this::btnRujukanPasienKeluarRumahSakitActionPerformed);
 
         btnSuratPengantarAmbulance = new widget.ButtonBig();
         btnSuratPengantarAmbulance.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/11211449_book_library_learning_knowledge_education_icon.png")));
@@ -23681,7 +23727,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnRingkasanBeriObat,btnRingkasanPiutangObat,btnRingkasanStokKeluarObat,btnRingkasanReturSuplierObat,btnRingkasanReturJualObat,
             btnRingkasanPengajuanNonMedis,btnRingkasanPemesananNonMedis,btnPenilaianAwalKeperawatanKebidananRanap,btnRingkasanPengadaanNonMedis,
             btnRingkasanPenerimaanNonMedis,btnRingkasanStokKeluarNonMedis,btnRingkasanReturSuplierNonMedis,btnOmsetPenerimaan,btnValidasiPenagihanPiutang,
-            btnPermintaanRanap,btnBPJSReferensiDiagnosaPRB,btnBPJSReferensiObatPRB,btnBPJSSuratKontrol,btnPenggunaanBHPOK,btnSuratKeteranganRawatInap,
+            btnPermintaanRanap,btnBPJSReferensiDiagnosaPRB,btnBPJSReferensiObatPRB,btnBPJSSuratKontrol,btnPenggunaanBHPOK,btnSuratKeteranganRawatInap,btnSuratPerintahRawatInap,btnBuktiPelayananBPJS,
             btnSuratKeteranganSehat,btnPendapatanPerCaraBayar,btnAkunRekeningHtHBankJateng,btnPembayaranBankJateng,btnBPJSSuratPRI,btnRingkasanTindakanRalan,
             btnLamaPelayananPasien,btnSuratSakitPihak2,btnReferensiPendaftaranMobileJKN,btnBatalPendaftaranMobileJKN,btnTagihanHutangObat,btnLamaOperasi,
             btnGrafikInventarisKategori,btnGrafikInventarisMerk,btnGrafikInventarisProdusen,btnPengembalianDepositPasien,btnValidasiTagihanObatBHP,
@@ -23753,7 +23799,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnRingkasanPengajuanDapur,btnRingkasanPemesananDapur,btnRingkasanReturBeliDapur,btnRingkasanStokKeluarDapur,btnStokKeluarDapurPerTanggal,btnSirkulasiDapur,btnSirkulasiDapur2,
             btnVerifikasiPenerimaanDapur,btnNilaiPenerimaanVendorDapurPerBulan,btnRingkasanHutangVendorBarangDapur,btnPenilaianPsikologiKlinis,btnPenilaianAwalMedisRanapNeonatus,
             btnPenilaianDerajatDehidrasi,btnRingkasanJasaTindakanPasien,btnPendapatanPerAkun,btnHasilPemeriksaanECHO,btnRl13KetersediaanKamar,btnPendapatanPerAkunClosing,
-            btnPenilaianBayiBaruLahir,btnPengeluaranPengeluaran,btnSkriningDiabetesMelitus,btnLaporanTindakan,btnPelaksanaanInformasiEdukasi,btnEdukasiKomunikasiRujukan,btnLayananKedokteranFisikRehabilitasi,
+            btnPenilaianBayiBaruLahir,btnPengeluaranPengeluaran,btnSkriningDiabetesMelitus,btnLaporanTindakan,btnPelaksanaanInformasiEdukasi,btnEdukasiKomunikasiRujukan,btnRujukanPasienKeluarRumahSakit,btnLayananKedokteranFisikRehabilitasi,
             btnSkriningKesehatanGigiMulutBalita,btnSkriningAnemia,btnPermintaanLayananProgramKFR,btnLayananProgramKFR,btnSkriningHipertensi,btnSkriningKesehatanPenglihatan,
             btnCatatanObservasiHemodialisa,btnSkriningKesehatanGigiMulutDewasa,btnSkriningRisikoKankerServiks,btnCatatanCairanHemodialisa,btnSkriningKesehatanGigiMulutLansia,
             btnSkriningIndraPendengaran,btnCatatanPengkajianPaskaOperasi,btnSirkulasiInventarisCSSD,btnSkriningFrailtySyndrome,btnLamaPelayananCSSD,btnCatatanObservasiBayi,
@@ -28271,6 +28317,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }
 
+            if(akses.getedukasi_pasien_keluarga_rj()==true){
+                Panelmenu.add(btnRujukanPasienKeluarRumahSakit);
+                jmlmenu++;
+            }
+
             if(akses.getpelaksanaan_informasi_edukasi()==true){
                 Panelmenu.add(btnSuratPengantarAmbulance);
                 jmlmenu++;
@@ -29131,6 +29182,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getsurat_keterangan_rawat_inap()==true){
                 Panelmenu.add(btnSuratKeteranganRawatInap);
+                jmlmenu++;
+                Panelmenu.add(btnSuratPerintahRawatInap);
+                jmlmenu++;
+                Panelmenu.add(btnBuktiPelayananBPJS);
                 jmlmenu++;
             }
             
@@ -34013,6 +34068,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             jmlmenu++;
         }
 
+        if(akses.getedukasi_pasien_keluarga_rj()==true){
+            Panelmenu.add(btnRujukanPasienKeluarRumahSakit);
+            jmlmenu++;
+        }
+
         if(akses.getpelaksanaan_informasi_edukasi()==true){
             Panelmenu.add(btnSuratPengantarAmbulance);
             jmlmenu++;
@@ -34870,6 +34930,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getsurat_keterangan_rawat_inap()==true){
             Panelmenu.add(btnSuratKeteranganRawatInap);
+            jmlmenu++;
+            Panelmenu.add(btnSuratPerintahRawatInap);
+            jmlmenu++;
+            Panelmenu.add(btnBuktiPelayananBPJS);
             jmlmenu++;
         }
         
@@ -41551,6 +41615,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             }                
         }
 
+        if(akses.getedukasi_pasien_keluarga_rj()==true){
+            if(btnRujukanPasienKeluarRumahSakit.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRujukanPasienKeluarRumahSakit);
+                jmlmenu++;
+            }                
+        }
+
         if(akses.getpelaksanaan_informasi_edukasi()==true){
             if(btnSuratPengantarAmbulance.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnSuratPengantarAmbulance);
@@ -42699,6 +42770,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnSuratKeteranganRawatInap);
                 jmlmenu++;
             }                
+            if(btnSuratPerintahRawatInap.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnSuratPerintahRawatInap);
+                jmlmenu++;
+            }
+            if(btnBuktiPelayananBPJS.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnBuktiPelayananBPJS);
+                jmlmenu++;
+            }
         }
         
         if(akses.getsurat_keterangan_sehat()==true){
@@ -45458,6 +45537,22 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnSuratKeteranganRawatInap.setPreferredSize(new java.awt.Dimension(200, 90));
         btnSuratKeteranganRawatInap.addActionListener(this::btnSuratKeteranganRawatInapActionPerformed);
         
+        btnSuratPerintahRawatInap = new widget.ButtonBig();
+        btnSuratPerintahRawatInap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_File_Files_Folder_Document_Check_Confirm_3909334.png")));
+        btnSuratPerintahRawatInap.setText("Surat Perintah Rawat Inap");
+        btnSuratPerintahRawatInap.setIconTextGap(0);
+        btnSuratPerintahRawatInap.setName("btnSuratPerintahRawatInap"); 
+        btnSuratPerintahRawatInap.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSuratPerintahRawatInap.addActionListener(this::btnSuratPerintahRawatInapActionPerformed);
+
+        btnBuktiPelayananBPJS = new widget.ButtonBig();
+        btnBuktiPelayananBPJS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_File_Files_Folder_Document_Check_Confirm_3909334.png")));
+        btnBuktiPelayananBPJS.setText("Bukti Pelayanan BPJS");
+        btnBuktiPelayananBPJS.setIconTextGap(0);
+        btnBuktiPelayananBPJS.setName("btnBuktiPelayananBPJS"); 
+        btnBuktiPelayananBPJS.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnBuktiPelayananBPJS.addActionListener(this::btnBuktiPelayananBPJSActionPerformed);
+
         btnSuratKeteranganSehat = new widget.ButtonBig();
         btnSuratKeteranganSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/if_Documents_Black_63760.png")));
         btnSuratKeteranganSehat.setText("Surat Keterangan Sehat");

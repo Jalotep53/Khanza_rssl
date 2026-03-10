@@ -3866,8 +3866,8 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
             Valid.textKosong(Masalah,"Masalah Kebidanan");
         }else if(Tindakan.getText().trim().equals("")){
             Valid.textKosong(Tindakan,"Tindakan");
-        }else if(NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas,"Petugas");
+        }else if(NmDokter.getText().trim().equals("")){
+            Valid.textKosong(BtnDokter,"Dokter");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -3957,8 +3957,6 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
             Valid.textKosong(Masalah,"Masalah Kebidanan");
         }else if(Tindakan.getText().trim().equals("")){
             Valid.textKosong(Tindakan,"Tindakan");
-        }else if(NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas,"Petugas");
         }else if(NmDokter.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Dokter");
         }else{
@@ -4579,109 +4577,19 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
-        if(tbObat.getSelectedRow()>-1){
-            Map<String, Object> param = new HashMap<>();    
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());          
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar")); 
-            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),124).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),125).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),124).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString())); 
+        if (tbObat.getSelectedRow() != -1) {
+            String no_rawat = tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString();
             try {
-                ps=koneksi.prepareStatement("select * from riwayat_persalinan_pasien where no_rkm_medis=? order by tgl_thn");
-                try {
-                    ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
-                    rs=ps.executeQuery();
-                    i=1;
-                    while(rs.next()){
-                        param.put("no"+i,i+"");  
-                        param.put("tgl"+i,rs.getString("tgl_thn"));
-                        param.put("tempatpersalinan"+i,rs.getString("tempat_persalinan"));
-                        param.put("usiahamil"+i,rs.getString("usia_hamil"));
-                        param.put("jenispersalinan"+i,rs.getString("jenis_persalinan"));
-                        param.put("penolong"+i,rs.getString("penolong"));
-                        param.put("penyulit"+i,rs.getString("penyulit"));
-                        param.put("jk"+i,rs.getString("jk"));
-                        param.put("bbpb"+i,rs.getString("bbpb"));
-                        param.put("keadaan"+i,rs.getString("keadaan"));
-                        i++;
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                }
+                String url = "http://192.168.100.161/klinik2/RSUSintLucia/AsesmenAwalIGDPonek.php?no_rawat=" + no_rawat;
+                java.awt.Desktop.getDesktop().browse(java.net.URI.create(url));
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                JOptionPane.showMessageDialog(null, "Gagal membuka link: " + e.getMessage());
             }
-            
-            tampilkanReportAsesmenKeBrowser(
-                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,asesmen_awal_igd_ponek.tanggal,"+
-                "asesmen_awal_igd_ponek.informasi,asesmen_awal_igd_ponek.td,asesmen_awal_igd_ponek.nadi,asesmen_awal_igd_ponek.rr,asesmen_awal_igd_ponek.suhu,asesmen_awal_igd_ponek.bb,"+
-                "asesmen_awal_igd_ponek.tb,asesmen_awal_igd_ponek.nadi,asesmen_awal_igd_ponek.rr,asesmen_awal_igd_ponek.suhu,asesmen_awal_igd_ponek.gcs,asesmen_awal_igd_ponek.bb,"+
-                "asesmen_awal_igd_ponek.tb,asesmen_awal_igd_ponek.bmi,asesmen_awal_igd_ponek.lila,asesmen_awal_igd_ponek.tfu,asesmen_awal_igd_ponek.tbj,asesmen_awal_igd_ponek.letak,"+
-                "asesmen_awal_igd_ponek.presentasi,asesmen_awal_igd_ponek.penurunan,asesmen_awal_igd_ponek.his,asesmen_awal_igd_ponek.kekuatan,asesmen_awal_igd_ponek.lamanya,asesmen_awal_igd_ponek.bjj,"+
-                "asesmen_awal_igd_ponek.ket_bjj,asesmen_awal_igd_ponek.portio,asesmen_awal_igd_ponek.serviks,asesmen_awal_igd_ponek.ketuban,asesmen_awal_igd_ponek.hodge,asesmen_awal_igd_ponek.inspekulo,"+
-                "asesmen_awal_igd_ponek.ket_inspekulo,asesmen_awal_igd_ponek.ctg,asesmen_awal_igd_ponek.ket_ctg,asesmen_awal_igd_ponek.usg,asesmen_awal_igd_ponek.ket_usg,asesmen_awal_igd_ponek.lab,"+
-                "asesmen_awal_igd_ponek.ket_lab,asesmen_awal_igd_ponek.lakmus,asesmen_awal_igd_ponek.ket_lakmus,asesmen_awal_igd_ponek.panggul,asesmen_awal_igd_ponek.keluhan_utama,asesmen_awal_igd_ponek.umur,"+
-                "asesmen_awal_igd_ponek.lama,asesmen_awal_igd_ponek.banyaknya,asesmen_awal_igd_ponek.haid,asesmen_awal_igd_ponek.siklus,asesmen_awal_igd_ponek.ket_siklus,asesmen_awal_igd_ponek.ket_siklus1,"+
-                "asesmen_awal_igd_ponek.status,asesmen_awal_igd_ponek.kali,asesmen_awal_igd_ponek.usia1,asesmen_awal_igd_ponek.ket1,asesmen_awal_igd_ponek.usia2,asesmen_awal_igd_ponek.ket2,"+
-                "asesmen_awal_igd_ponek.usia3,asesmen_awal_igd_ponek.ket3,asesmen_awal_igd_ponek.hpht,asesmen_awal_igd_ponek.usia_kehamilan,asesmen_awal_igd_ponek.tp,asesmen_awal_igd_ponek.imunisasi,"+
-                "asesmen_awal_igd_ponek.ket_imunisasi,asesmen_awal_igd_ponek.g,asesmen_awal_igd_ponek.p,asesmen_awal_igd_ponek.a,asesmen_awal_igd_ponek.hidup,asesmen_awal_igd_ponek.ginekologi,"+
-                "asesmen_awal_igd_ponek.kebiasaan,asesmen_awal_igd_ponek.ket_kebiasaan,asesmen_awal_igd_ponek.kebiasaan1,asesmen_awal_igd_ponek.ket_kebiasaan1,asesmen_awal_igd_ponek.kebiasaan2,"+
-                "asesmen_awal_igd_ponek.ket_kebiasaan2,asesmen_awal_igd_ponek.kebiasaan3,asesmen_awal_igd_ponek.kb,asesmen_awal_igd_ponek.ket_kb,asesmen_awal_igd_ponek.komplikasi,"+
-                "asesmen_awal_igd_ponek.ket_komplikasi,asesmen_awal_igd_ponek.berhenti,asesmen_awal_igd_ponek.alasan,asesmen_awal_igd_ponek.alat_bantu,asesmen_awal_igd_ponek.ket_bantu,"+
-                "asesmen_awal_igd_ponek.prothesa,asesmen_awal_igd_ponek.ket_pro,asesmen_awal_igd_ponek.adl,asesmen_awal_igd_ponek.status_psiko,asesmen_awal_igd_ponek.ket_psiko,"+
-                "asesmen_awal_igd_ponek.hub_keluarga,asesmen_awal_igd_ponek.tinggal_dengan,asesmen_awal_igd_ponek.ket_tinggal,asesmen_awal_igd_ponek.ekonomi,asesmen_awal_igd_ponek.budaya,"+
-                "asesmen_awal_igd_ponek.ket_budaya,asesmen_awal_igd_ponek.edukasi,asesmen_awal_igd_ponek.ket_edukasi,asesmen_awal_igd_ponek.berjalan_a,asesmen_awal_igd_ponek.berjalan_b,"+
-                "asesmen_awal_igd_ponek.berjalan_c,asesmen_awal_igd_ponek.hasil,asesmen_awal_igd_ponek.lapor,asesmen_awal_igd_ponek.ket_lapor,asesmen_awal_igd_ponek.sg1,"+
-                "asesmen_awal_igd_ponek.nilai1,asesmen_awal_igd_ponek.sg2,asesmen_awal_igd_ponek.nilai2,asesmen_awal_igd_ponek.total_hasil,asesmen_awal_igd_ponek.nyeri,"+
-                "asesmen_awal_igd_ponek.provokes,asesmen_awal_igd_ponek.ket_provokes,asesmen_awal_igd_ponek.quality,asesmen_awal_igd_ponek.ket_quality,asesmen_awal_igd_ponek.lokasi,"+
-                "asesmen_awal_igd_ponek.menyebar,asesmen_awal_igd_ponek.skala_nyeri,asesmen_awal_igd_ponek.durasi,asesmen_awal_igd_ponek.nyeri_hilang,asesmen_awal_igd_ponek.ket_nyeri,"+
-                "asesmen_awal_igd_ponek.pada_dokter,asesmen_awal_igd_ponek.ket_dokter,asesmen_awal_igd_ponek.masalah,asesmen_awal_igd_ponek.tindakan,asesmen_awal_igd_ponek.nip,petugas.nama,dokter.nm_dokter "+
-                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                "inner join asesmen_awal_igd_ponek on reg_periksa.no_rawat=asesmen_awal_igd_ponek.no_rawat "+
-                "inner join petugas on asesmen_awal_igd_ponek.nip=petugas.nip "+
-                "inner join dokter on asesmen_awal_igd_ponek.kd_dokter=dokter.kd_dokter "+
-                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",
-                param
-            );
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }  
+        } else {
+            JOptionPane.showMessageDialog(null, "Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
-    private void tampilkanReportAsesmenKeBrowser(String query, Map<String,Object> parameters){
-        try{
-            ps=koneksi.prepareStatement(query);
-            rs=ps.executeQuery();
-            JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
-            JasperPrint jasperPrint = JasperFillManager.fillReport("./report/rptCetakAsesmenAwalIGDPonek.jasper", parameters, rsdt);
-            File output = new File("./report/rptCetakAsesmenAwalIGDPonek.pdf");
-            JasperExportManager.exportReportToPdfFile(jasperPrint, output.getPath());
-            Desktop.getDesktop().browse(output.toURI());
-        }catch (Exception e){
-            System.out.println("Report Can't view because : "+e);
-            JOptionPane.showMessageDialog(null,"Report Can't view because : "+e);
-        }finally{
-            try{
-                if(rs!=null){rs.close();}
-                if(ps!=null){ps.close();}
-            }catch(Exception e){
-                System.out.println("Notif : "+e);
-            }
-        }
-    }
 
     private void TindakanKebidananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TindakanKebidananKeyPressed
         // TODO add your handling code here:
@@ -5686,7 +5594,7 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
     private widget.Table tbRiwayatKehamilan;
     private widget.Table tbRiwayatKehamilan2;
     // End of variables declaration//GEN-END:variables
-
+    private javax.swing.JMenuItem MnAsesmenIGDPonek;
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
@@ -5895,6 +5803,7 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
         
         TabRawat.setSelectedIndex(0);
         Informasi.requestFocus();
+        
     } 
 
     private void getData() {
@@ -6089,12 +5998,11 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_kebidanan()); 
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
-            BtnPetugas.setEnabled(false);
+            BtnPetugas.setEnabled(true);
             KdPetugas.setText(akses.getkode());
             NmPetugas.setText(petugas.tampil3(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
             }
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(true);
@@ -6102,7 +6010,6 @@ public final class RMAsesmenAwalIGDPonek extends javax.swing.JDialog {
             NmDokter.setText(dokter.tampil3(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
             }
         }  
         

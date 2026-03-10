@@ -2365,6 +2365,7 @@ public final class RMPenilaianAwalMedisRalanDewasa extends javax.swing.JDialog {
                     Jk.setText(rs.getString("jk"));
                     TglLahir.setText(rs.getString("tgl_lahir"));
                     TanggalRegistrasi.setText(rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"));
+                    autoIsiTandaVitalDariPemeriksaanRalan();
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2378,6 +2379,59 @@ public final class RMPenilaianAwalMedisRalanDewasa extends javax.swing.JDialog {
             }
         } catch (Exception e) {
             System.out.println("Notif : "+e);
+        }
+    }
+    
+    private void autoIsiTandaVitalDariPemeriksaanRalan() {
+        PreparedStatement ps2=null;
+        PreparedStatement ps3=null;
+        ResultSet rs2=null;
+        ResultSet rs3=null;
+        try {
+            ps2=koneksi.prepareStatement(
+                    "select pemeriksaan_ralan.tensi,pemeriksaan_ralan.nadi,pemeriksaan_ralan.respirasi,pemeriksaan_ralan.tinggi,"+
+                    "pemeriksaan_ralan.berat,pemeriksaan_ralan.gcs,pemeriksaan_ralan.spo2,pemeriksaan_ralan.kesadaran,pemeriksaan_ralan.suhu_tubuh,pemeriksaan_ralan.keluhan "+
+                    "from pemeriksaan_ralan where pemeriksaan_ralan.no_rawat=? "+
+                    "order by pemeriksaan_ralan.tgl_perawatan desc,pemeriksaan_ralan.jam_rawat desc limit 1");
+            ps2.setString(1,TNoRw.getText());
+            rs2=ps2.executeQuery();
+            if(rs2.next()){
+                if(rs2.getString("suhu_tubuh")!=null){Suhu.setText(rs2.getString("suhu_tubuh"));}
+                if(rs2.getString("tensi")!=null){TD.setText(rs2.getString("tensi"));}
+                if(rs2.getString("berat")!=null){BB.setText(rs2.getString("berat"));}
+                if(rs2.getString("tinggi")!=null){TB.setText(rs2.getString("tinggi"));}
+                if(rs2.getString("respirasi")!=null){RR.setText(rs2.getString("respirasi"));}
+                if(rs2.getString("nadi")!=null){Nadi.setText(rs2.getString("nadi"));}
+                if(rs2.getString("spo2")!=null){SPO.setText(rs2.getString("spo2"));}
+                if(rs2.getString("gcs")!=null){GCS.setText(rs2.getString("gcs"));}
+                if((rs2.getString("kesadaran")!=null)&&(!rs2.getString("kesadaran").equals(""))){
+                    Kesadaran.setSelectedItem(rs2.getString("kesadaran"));
+                }
+                if(rs2.getString("keluhan")!=null){RPS.setText(rs2.getString("keluhan"));}
+            }
+            
+            // Prioritaskan Anamnesa Singkat Triase Sekunder untuk Keluhan Utama
+            ps3=koneksi.prepareStatement(
+                    "select data_triase_igdsekunder.anamnesa_singkat from data_triase_igdsekunder "+
+                    "where data_triase_igdsekunder.no_rawat=? order by data_triase_igdsekunder.tanggaltriase desc limit 1");
+            ps3.setString(1,TNoRw.getText());
+            rs3=ps3.executeQuery();
+            if(rs3.next()){
+                if((rs3.getString("anamnesa_singkat")!=null)&&(!rs3.getString("anamnesa_singkat").equals(""))){
+                    KeluhanUtama.setText(rs3.getString("anamnesa_singkat"));
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        } finally{
+            try{
+                if(rs3!=null){rs3.close();}
+                if(ps3!=null){ps3.close();}
+                if(rs2!=null){rs2.close();}
+                if(ps2!=null){ps2.close();}
+            } catch (Exception ex){
+                System.out.println("Notif : "+ex);
+            }
         }
     }
  

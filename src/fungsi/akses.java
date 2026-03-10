@@ -252,6 +252,11 @@ public final class akses {
             skrining_instrumen_mental_emosional=false,pelanggan_lab_kesehatan_lingkungan=false,kriteria_masuk_nicu=false,kriteria_keluar_nicu=false,penilaian_medis_ranap_psikiatrik=false,
             kriteria_masuk_picu=false,kriteria_keluar_picu=false,master_sampel_bakumutu=false,skrining_instrumen_amt=false,parameter_pengujian_lab_kesehatan_lingkungan=false,
             nilai_normal_baku_mutu_lab_kesehatan_lingkungan=false,skrining_pneumonia_severity_index=false,permintaan_pengujian_sampel_lab_kesehatan_lingkungan=false,surat_perintah_rawat_inap=false;
+    private static boolean surat_menu_keterangan=false,surat_menu_persetujuan=false,surat_menu_permintaan=false,surat_menu_pernyataan=false,surat_menu_penolakan=false,
+            surat_keterangan_sehat_1=false,surat_keterangan_sehat_2=false,surat_keterangan_sehat_3=false,surat_persetujuan_tindakan_dokter=false,
+            surat_persetujuan_pelepasan_informasi_pasien=false,surat_persetujuan_biaya_obat=false,surat_permintaan_second_opinion=false,
+            surat_formalin_permintaan_sendiri=false,surat_permintaan_kegiatan_kerohanian=false,surat_pernyataan_tidak_dapat_merubah_status=false,
+            surat_pernyataan_penolakan_rawat_inap=false,surat_pernyataan_jangan_dilakukan_resusitasi=false;
     
     public static void setData(String user, String pass) {
         try {        
@@ -1431,6 +1436,23 @@ public final class akses {
                         akses.nilai_normal_baku_mutu_lab_kesehatan_lingkungan=true;
                         akses.skrining_pneumonia_severity_index=true;
                         akses.permintaan_pengujian_sampel_lab_kesehatan_lingkungan=true;
+                        akses.surat_menu_keterangan=true;
+                        akses.surat_menu_persetujuan=true;
+                        akses.surat_menu_permintaan=true;
+                        akses.surat_menu_pernyataan=true;
+                        akses.surat_menu_penolakan=true;
+                        akses.surat_keterangan_sehat_1=true;
+                        akses.surat_keterangan_sehat_2=true;
+                        akses.surat_keterangan_sehat_3=true;
+                        akses.surat_persetujuan_tindakan_dokter=true;
+                        akses.surat_persetujuan_pelepasan_informasi_pasien=true;
+                        akses.surat_persetujuan_biaya_obat=true;
+                        akses.surat_permintaan_second_opinion=true;
+                        akses.surat_formalin_permintaan_sendiri=true;
+                        akses.surat_permintaan_kegiatan_kerohanian=true;
+                        akses.surat_pernyataan_tidak_dapat_merubah_status=true;
+                        akses.surat_pernyataan_penolakan_rawat_inap=true;
+                        akses.surat_pernyataan_jangan_dilakukan_resusitasi=true;
                     }else if(rs2.getRow()>=1){   
                         rs2.beforeFirst();
                         rs2.next();
@@ -2594,6 +2616,23 @@ public final class akses {
                         akses.nilai_normal_baku_mutu_lab_kesehatan_lingkungan=rs2.getBoolean("nilai_normal_baku_mutu_lab_kesehatan_lingkungan");
                         akses.skrining_pneumonia_severity_index=rs2.getBoolean("skrining_pneumonia_severity_index");
                         akses.permintaan_pengujian_sampel_lab_kesehatan_lingkungan=rs2.getBoolean("permintaan_pengujian_sampel_lab_kesehatan_lingkungan");
+                        akses.surat_menu_keterangan=rs2.getBoolean("surat_menu_keterangan");
+                        akses.surat_menu_persetujuan=rs2.getBoolean("surat_menu_persetujuan");
+                        akses.surat_menu_permintaan=rs2.getBoolean("surat_menu_permintaan");
+                        akses.surat_menu_pernyataan=rs2.getBoolean("surat_menu_pernyataan");
+                        akses.surat_menu_penolakan=rs2.getBoolean("surat_menu_penolakan");
+                        akses.surat_keterangan_sehat_1=rs2.getBoolean("surat_keterangan_sehat_1");
+                        akses.surat_keterangan_sehat_2=rs2.getBoolean("surat_keterangan_sehat_2");
+                        akses.surat_keterangan_sehat_3=rs2.getBoolean("surat_keterangan_sehat_3");
+                        akses.surat_persetujuan_tindakan_dokter=rs2.getBoolean("surat_persetujuan_tindakan_dokter");
+                        akses.surat_persetujuan_pelepasan_informasi_pasien=rs2.getBoolean("surat_persetujuan_pelepasan_informasi_pasien");
+                        akses.surat_persetujuan_biaya_obat=rs2.getBoolean("surat_persetujuan_biaya_obat");
+                        akses.surat_permintaan_second_opinion=rs2.getBoolean("surat_permintaan_second_opinion");
+                        akses.surat_formalin_permintaan_sendiri=rs2.getBoolean("surat_formalin_permintaan_sendiri");
+                        akses.surat_permintaan_kegiatan_kerohanian=rs2.getBoolean("surat_permintaan_kegiatan_kerohanian");
+                        akses.surat_pernyataan_tidak_dapat_merubah_status=rs2.getBoolean("surat_pernyataan_tidak_dapat_merubah_status");
+                        akses.surat_pernyataan_penolakan_rawat_inap=rs2.getBoolean("surat_pernyataan_penolakan_rawat_inap");
+                        akses.surat_pernyataan_jangan_dilakukan_resusitasi=rs2.getBoolean("surat_pernyataan_jangan_dilakukan_resusitasi");
                     }else if((rs.getRow()==0)&&(rs2.getRow()==0)){
                         setLogOut();
                     }
@@ -3780,6 +3819,23 @@ public final class akses {
         akses.nilai_normal_baku_mutu_lab_kesehatan_lingkungan=false;
         akses.skrining_pneumonia_severity_index=false;
         akses.permintaan_pengujian_sampel_lab_kesehatan_lingkungan=false;
+        akses.surat_menu_keterangan=false;
+        akses.surat_menu_persetujuan=false;
+        akses.surat_menu_permintaan=false;
+        akses.surat_menu_pernyataan=false;
+        akses.surat_menu_penolakan=false;
+        akses.surat_keterangan_sehat_1=false;
+        akses.surat_keterangan_sehat_2=false;
+        akses.surat_keterangan_sehat_3=false;
+        akses.surat_persetujuan_tindakan_dokter=false;
+        akses.surat_persetujuan_pelepasan_informasi_pasien=false;
+        akses.surat_persetujuan_biaya_obat=false;
+        akses.surat_permintaan_second_opinion=false;
+        akses.surat_formalin_permintaan_sendiri=false;
+        akses.surat_permintaan_kegiatan_kerohanian=false;
+        akses.surat_pernyataan_tidak_dapat_merubah_status=false;
+        akses.surat_pernyataan_penolakan_rawat_inap=false;
+        akses.surat_pernyataan_jangan_dilakukan_resusitasi=false;
     }
     
     public static int getjml1() {return akses.jml1;}    
@@ -4968,6 +5024,23 @@ public final class akses {
     public static boolean getsurat_persetujuan_pemeriksaan_hiv(){return akses.surat_persetujuan_pemeriksaan_hiv;}
     public static boolean getskrining_instrumen_acrs(){return akses.skrining_instrumen_acrs;}
     public static boolean getsurat_pernyataan_memilih_dpjp(){return akses.surat_pernyataan_memilih_dpjp;}
+    public static boolean getsurat_menu_keterangan(){return akses.surat_menu_keterangan;}
+    public static boolean getsurat_menu_persetujuan(){return akses.surat_menu_persetujuan;}
+    public static boolean getsurat_menu_permintaan(){return akses.surat_menu_permintaan;}
+    public static boolean getsurat_menu_pernyataan(){return akses.surat_menu_pernyataan;}
+    public static boolean getsurat_menu_penolakan(){return akses.surat_menu_penolakan;}
+    public static boolean getsurat_keterangan_sehat_1(){return akses.surat_keterangan_sehat_1;}
+    public static boolean getsurat_keterangan_sehat_2(){return akses.surat_keterangan_sehat_2;}
+    public static boolean getsurat_keterangan_sehat_3(){return akses.surat_keterangan_sehat_3;}
+    public static boolean getsurat_persetujuan_tindakan_dokter(){return akses.surat_persetujuan_tindakan_dokter;}
+    public static boolean getsurat_persetujuan_pelepasan_informasi_pasien(){return akses.surat_persetujuan_pelepasan_informasi_pasien;}
+    public static boolean getsurat_persetujuan_biaya_obat(){return akses.surat_persetujuan_biaya_obat;}
+    public static boolean getsurat_permintaan_second_opinion(){return akses.surat_permintaan_second_opinion;}
+    public static boolean getsurat_formalin_permintaan_sendiri(){return akses.surat_formalin_permintaan_sendiri;}
+    public static boolean getsurat_permintaan_kegiatan_kerohanian(){return akses.surat_permintaan_kegiatan_kerohanian;}
+    public static boolean getsurat_pernyataan_tidak_dapat_merubah_status(){return akses.surat_pernyataan_tidak_dapat_merubah_status;}
+    public static boolean getsurat_pernyataan_penolakan_rawat_inap(){return akses.surat_pernyataan_penolakan_rawat_inap;}
+    public static boolean getsurat_pernyataan_jangan_dilakukan_resusitasi(){return akses.surat_pernyataan_jangan_dilakukan_resusitasi;}
     public static boolean getskrining_instrumen_mental_emosional(){return akses.skrining_instrumen_mental_emosional;}
     public static boolean getpelanggan_lab_kesehatan_lingkungan(){return akses.pelanggan_lab_kesehatan_lingkungan;}
     public static boolean getkriteria_masuk_nicu(){return akses.kriteria_masuk_nicu;}
