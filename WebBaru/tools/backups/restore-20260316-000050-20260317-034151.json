@@ -1,0 +1,453 @@
+{
+    "created_at": "2026-03-17T03:41:51+01:00",
+    "from": "2026/03/16/000095",
+    "to": "2026/03/16/000050",
+    "tables": {
+        "reg_periksa_from": [
+            {
+                "no_reg": "018",
+                "no_rawat": "2026/03/16/000095",
+                "tgl_registrasi": "2026-03-16",
+                "jam_reg": "16:18:55",
+                "kd_dokter": "dr034",
+                "no_rkm_medis": "04-31-96",
+                "kd_poli": "U0044",
+                "p_jawab": "Agnes Silaban",
+                "almt_pj": "PANGASEAN, SIARO, SIBORONGBORONG, TAPANULI UTARA",
+                "hubunganpj": "ANAK",
+                "biaya_reg": 10000,
+                "stts": "Sudah",
+                "stts_daftar": "Lama",
+                "status_lanjut": "Ralan",
+                "kd_pj": "BPJ",
+                "umurdaftar": 64,
+                "sttsumur": "Th",
+                "status_bayar": "Belum Bayar",
+                "status_poli": "Lama"
+            }
+        ],
+        "reg_periksa_to": [],
+        "rawat_jl_dr_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kd_jenis_prw": "RJ00340",
+                "kd_dokter": "dr034",
+                "tgl_perawatan": "2026-03-16",
+                "jam_rawat": "15:17:32",
+                "material": 0,
+                "bhp": 0,
+                "tarif_tindakandr": 40000,
+                "kso": 0,
+                "menejemen": 0,
+                "biaya_rawat": 40000,
+                "stts_bayar": "Belum"
+            },
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kd_jenis_prw": "RJ00720",
+                "kd_dokter": "dr034",
+                "tgl_perawatan": "2026-03-16",
+                "jam_rawat": "15:17:32",
+                "material": 7000,
+                "bhp": 0,
+                "tarif_tindakandr": 0,
+                "kso": 0,
+                "menejemen": 0,
+                "biaya_rawat": 25000,
+                "stts_bayar": "Belum"
+            },
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kd_jenis_prw": "RJ20102",
+                "kd_dokter": "dr034",
+                "tgl_perawatan": "2026-03-16",
+                "jam_rawat": "15:17:32",
+                "material": 85000,
+                "bhp": 0,
+                "tarif_tindakandr": 85000,
+                "kso": 0,
+                "menejemen": 0,
+                "biaya_rawat": 85000,
+                "stts_bayar": "Belum"
+            }
+        ],
+        "pemeriksaan_ralan_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "tgl_perawatan": "2026-03-16",
+                "jam_rawat": "16:14:15",
+                "suhu_tubuh": "36,5",
+                "tensi": "158/85",
+                "nadi": "76",
+                "respirasi": "17",
+                "tinggi": "-",
+                "berat": "-",
+                "spo2": "99",
+                "gcs": "15",
+                "kesadaran": "Compos Mentis",
+                "keluhan": "Gemetar dan gerak kaku terkendali dgn obat\nKeram kaki kiri saat beraktivitas, membaik dgn istirahat \nRPO: Candesartan 16 mg ",
+                "pemeriksaan": "LDL 8/1/26: 211\nPulsasi arteri dorsalis pedis kiri lebih lemah dari kanan",
+                "alergi": "Tidak ada",
+                "lingkar_perut": "-",
+                "rtl": "Saran periksa ke kardiologi Resep : \nLEVOPAR Jumlah 22 Aturan Pakai 2 x 1 Tab sebelum makan 1 jam\nASPILET CHEWEBLE Jumlah 11 Aturan Pakai 1x1 Tab Sesudah Makan PAGI\nMECOBALAMIN 500      Jumlah 22 Aturan Pakai 2 x 1 Tab Sesudah Makan \nGABAPENTIN 300 MG     Jumlah 11 Aturan Pakai 1  x 1Tab Sesudah Makan MALAM\nATORVASTATIN 20MG ( 5x10 TAB )  Jumlah 11 Aturan Pakai 1  x 1Tab Sesudah Makan MALAM\n Resep : \nLEVOPAR Jumlah 22 Aturan Pakai 2 x 1Tab Sebelum Makan 1 JAM \nASPILET CHEWEBLE Jumlah 11 Aturan Pakai 1 x 1Tab Sesudah Makan PAGI \nGABAPENTIN 300 MG     Jumlah 11 Aturan Pakai 1  x 1Tab Sesudah Makan MALAM\nMECOBALAMIN 500      Jumlah 10 Aturan Pakai 2 x 1 Tab Sesudah Makan \nATORVASTATIN 20MG ( 5x10 TAB )  Jumlah 11 Aturan Pakai 1  x 1Tab Sesudah Makan MALAM\n",
+                "penilaian": "Parkinson disease\nSusp PAD\nCerebral small vessel disease\nPolineuropati DM\nDM Tipe 2\nHHD\nDyslipidemia (LDL 211)\nCKD (GFR 60 bln 10 thn 2025)",
+                "instruksi": "Levopar 2 x 200 mg 1 jam sebelum makan\nMecobalamin 1 x 1\nAspilet 1 x 80 mg\nGabapentin 1 x 300 mg (m)\nAtorvastatin 1 x 20 mg malam",
+                "evaluasi": "Obat 1 bulan kontrol  20/4/26",
+                "nip": "dr034"
+            }
+        ],
+        "diagnosa_pasien_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kd_penyakit": "G20",
+                "status": "Ralan",
+                "prioritas": 2,
+                "status_penyakit": "Lama"
+            },
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kd_penyakit": "I69.3",
+                "status": "Ralan",
+                "prioritas": 1,
+                "status_penyakit": "Baru"
+            }
+        ],
+        "prosedur_pasien_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "kode": "89.13",
+                "status": "Ralan",
+                "prioritas": 1
+            }
+        ],
+        "resep_obat_from": [
+            {
+                "no_resep": "202603160124",
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kd_dokter": "dr034",
+                "tgl_peresepan": "2026-03-16",
+                "jam_peresepan": "16:21:21",
+                "status": "ralan",
+                "tgl_penyerahan": "2026-03-16",
+                "jam_penyerahan": "16:32:52"
+            }
+        ],
+        "detail_pemberian_obat_from": [
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "A00059",
+                "h_beli": 484,
+                "biaya_obat": 688,
+                "jml": 11,
+                "embalase": 0,
+                "tuslah": 0,
+                "total": 7568,
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "no_batch": "",
+                "no_faktur": ""
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "A00061",
+                "h_beli": 380,
+                "biaya_obat": 540,
+                "jml": 11,
+                "embalase": 0,
+                "tuslah": 0,
+                "total": 5940,
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "no_batch": "",
+                "no_faktur": ""
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "B000009998",
+                "h_beli": 3952,
+                "biaya_obat": 5106,
+                "jml": 22,
+                "embalase": 0,
+                "tuslah": 0,
+                "total": 112332,
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "no_batch": "",
+                "no_faktur": ""
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "G00002",
+                "h_beli": 1575,
+                "biaya_obat": 2010,
+                "jml": 11,
+                "embalase": 0,
+                "tuslah": 0,
+                "total": 22110,
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "no_batch": "",
+                "no_faktur": ""
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "M00005",
+                "h_beli": 544,
+                "biaya_obat": 815,
+                "jml": 10,
+                "embalase": 0,
+                "tuslah": 0,
+                "total": 8150,
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "no_batch": "",
+                "no_faktur": ""
+            }
+        ],
+        "aturan_pakai_from": [
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "A00059",
+                "aturan": "1 x 1Tab Sesudah Makan PAGI "
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "A00061",
+                "aturan": "1  x 1Tab Sesudah Makan MALAM"
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "B000009998",
+                "aturan": "2 x 1Tab Sebelum Makan 1 JAM "
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "G00002",
+                "aturan": "1  x 1Tab Sesudah Makan MALAM"
+            },
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "kode_brng": "M00005",
+                "aturan": "2 x 1 Tab Sesudah Makan "
+            }
+        ],
+        "bridging_sep_from": [
+            {
+                "no_sep": "0025R0020326V000540",
+                "no_rawat": "2026/03/16/000095",
+                "tglsep": "2026-03-16",
+                "tglrujukan": "2026-03-16",
+                "no_rujukan": "021108020326Y000143",
+                "kdppkrujukan": "02110802",
+                "nmppkrujukan": "BUTAR",
+                "kdppkpelayanan": "0025R002",
+                "nmppkpelayanan": "RUMAH SAKIT UMUM SINT LUCIA",
+                "jnspelayanan": "2",
+                "catatan": "Rujukan Pertama M-",
+                "diagawal": "G20",
+                "nmdiagnosaawal": "Parkinson's disease",
+                "kdpolitujuan": "SAR",
+                "nmpolitujuan": "SARAF",
+                "klsrawat": "1",
+                "klsnaik": "",
+                "pembiayaan": "",
+                "pjnaikkelas": "",
+                "lakalantas": "0",
+                "user": "rssl276",
+                "nomr": "04-31-96",
+                "nama_pasien": "HORAS SILABAN",
+                "tanggal_lahir": "1961-04-29",
+                "peserta": "PENERIMA PENSIUN PNS",
+                "jkel": "L",
+                "no_kartu": "0000013339067",
+                "tglpulang": "2026-03-16 00:00:00",
+                "asal_rujukan": "1. Faskes 1",
+                "eksekutif": "0. Tidak",
+                "cob": "0. Tidak",
+                "notelep": "082160879889",
+                "katarak": "0. Tidak",
+                "tglkkl": "0000-00-00",
+                "keterangankkl": "",
+                "suplesi": "0. Tidak",
+                "no_sep_suplesi": "",
+                "kdprop": "",
+                "nmprop": "",
+                "kdkab": "",
+                "nmkab": "",
+                "kdkec": "",
+                "nmkec": "",
+                "noskdp": "",
+                "kddpjp": "2973",
+                "nmdpdjp": "dr. Eva Christine saragih",
+                "tujuankunjungan": "0",
+                "flagprosedur": "",
+                "penunjang": "",
+                "asesmenpelayanan": "",
+                "kddpjplayanan": "2973",
+                "nmdpjplayanan": "dr. Eva Christine saragih"
+            }
+        ],
+        "rujuk_masuk_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "perujuk": "BUTAR",
+                "alamat": "-",
+                "no_rujuk": "021108020326Y000143",
+                "jm_perujuk": 0,
+                "dokter_perujuk": "BUTAR",
+                "kd_penyakit": "G20",
+                "kategori_rujuk": "-",
+                "keterangan": "-",
+                "no_balasan": ""
+            }
+        ],
+        "mutasi_berkas_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "status": "Sudah Kembali",
+                "dikirim": "2026-03-16 16:05:13",
+                "diterima": "2026-03-16 16:05:21",
+                "kembali": "2026-03-16 16:21:21",
+                "tidakada": "0000-00-00 00:00:00",
+                "ranap": "0000-00-00 00:00:00"
+            }
+        ],
+        "rekomendasidpjp_from": [
+            {
+                "no_rawat": "2026/03/16/000095",
+                "nip": "dr034",
+                "kd_poli": "Poliklinik Saraf",
+                "diagnosa": "Parkinson disease Susp PAD Cerebral small vessel disease Polineuropati DM DM Tipe 2 HHD Dyslipidemia (LDL 211) CKD (GFR 60 bln 10 thn 2025)",
+                "keterangan": "obat 1 bulan kontrol 20/04/2026",
+                "obat_1": "-",
+                "obat_2": "-"
+            }
+        ],
+        "nota_jalan_from": [],
+        "billing_from": [],
+        "detail_pemberian_obat_petugas_from": [
+            {
+                "tgl_perawatan": "2026-03-16",
+                "jam": "16:22:10",
+                "no_rawat": "2026/03/16/000095",
+                "status": "Ralan",
+                "kd_bangsal": "FM",
+                "nip_petugas": "rssl390",
+                "nama_petugas": "Romi Manurung"
+            }
+        ],
+        "piutang_pasien_from": [],
+        "detail_piutang_pasien_from": [],
+        "tagihan_sadewa_to": [
+            {
+                "no_nota": "2026/03/16/000050",
+                "no_rkm_medis": "04-31-96",
+                "nama_pasien": "Horas Silaban",
+                "alamat": "PANGASEAN, SIARO, SIBORONGBORONG, TAPANULI UTARA, SUMATERA UTARA",
+                "tgl_bayar": "2026-03-16 16:14:41",
+                "jenis_bayar": "Pelunasan",
+                "jumlah_tagihan": 160000,
+                "jumlah_bayar": 160000,
+                "status": "Sudah",
+                "petugas": "rssl429"
+            }
+        ],
+        "temporary_payment_to": [
+            {
+                "no": 1045,
+                "temp1": "6",
+                "temp2": "2026-03-16 16:14:41.0",
+                "temp3": "Sore",
+                "temp4": "2026/03/16/000050",
+                "temp5": "Horas Silaban",
+                "temp6": "160,000",
+                "temp7": "rssl429 Meri Diana Putri Purba",
+                "temp8": "",
+                "temp9": "",
+                "temp10": "",
+                "temp11": "",
+                "temp12": "",
+                "temp13": "",
+                "temp14": "",
+                "temp15": "",
+                "temp16": "",
+                "temp17": "",
+                "temp18": "",
+                "temp19": "",
+                "temp20": "",
+                "temp21": "",
+                "temp22": "",
+                "temp23": "",
+                "temp24": "",
+                "temp25": "",
+                "temp26": "",
+                "temp27": "",
+                "temp28": "",
+                "temp29": "",
+                "temp30": "",
+                "temp31": "",
+                "temp32": "",
+                "temp33": "",
+                "temp34": "",
+                "temp35": "",
+                "temp36": "",
+                "temp37": ""
+            }
+        ],
+        "status_pulangpasien_to": [
+            {
+                "no_rawat": "2026/03/16/000050",
+                "status_pulang": "Kembali ke Poli"
+            }
+        ],
+        "referensi_mobilejkn_bpjs_to": [
+            {
+                "nobooking": "20260316000019",
+                "no_rawat": "2026/03/16/000050",
+                "nomorkartu": "0000013339067",
+                "nik": "1202092904610001",
+                "nohp": "081264476000",
+                "kodepoli": "SAR",
+                "pasienbaru": "0",
+                "norm": "04-31-96",
+                "tanggalperiksa": "2026-03-16",
+                "kodedokter": "2973",
+                "jampraktek": "15:00-17:00",
+                "jeniskunjungan": "1 (Rujukan FKTP)",
+                "nomorreferensi": "021108020326Y000143",
+                "nomorantrean": "U0044-009",
+                "angkaantrean": "009",
+                "estimasidilayani": "1773650700000",
+                "sisakuotajkn": 91,
+                "kuotajkn": 100,
+                "sisakuotanonjkn": 91,
+                "kuotanonjkn": 100,
+                "status": "Checkin",
+                "validasi": "2026-03-16 14:56:15",
+                "statuskirim": "Belum"
+            }
+        ]
+    }
+}

@@ -126,12 +126,16 @@ public class DlgBilingRalan extends javax.swing.JDialog {
                     " from periksa_lab inner join jns_perawatan_lab on jns_perawatan_lab.kd_jenis_prw=periksa_lab.kd_jenis_prw where "+
                     " periksa_lab.no_rawat=? group by periksa_lab.kd_jenis_prw  ",
             sqlpscariobat="select databarang.nama_brng,jenis.nama,detail_pemberian_obat.biaya_obat,"+
+                          "ifnull(obat_bmhp_oksigen.kode_kat,1) as kode_kat,"+
                           "sum(detail_pemberian_obat.jml) as jml,sum(detail_pemberian_obat.embalase+detail_pemberian_obat.tuslah) as tambahan,"+
                           "(sum(detail_pemberian_obat.total)-sum(detail_pemberian_obat.embalase+detail_pemberian_obat.tuslah)) as total, "+
                           "sum((detail_pemberian_obat.h_beli*detail_pemberian_obat.jml)) as totalbeli "+
                           "from detail_pemberian_obat inner join databarang inner join jenis "+
-                          "on detail_pemberian_obat.kode_brng=databarang.kode_brng and databarang.kdjns=jenis.kdjns where "+
-                          "detail_pemberian_obat.no_rawat=? group by detail_pemberian_obat.kode_brng order by jenis.nama",
+                          "on detail_pemberian_obat.kode_brng=databarang.kode_brng and databarang.kdjns=jenis.kdjns "+
+                          "left join obat_bmhp_oksigen on databarang.kode_brng=obat_bmhp_oksigen.kode_brng "+
+                          "where detail_pemberian_obat.no_rawat=? "+
+                          "group by detail_pemberian_obat.kode_brng,ifnull(obat_bmhp_oksigen.kode_kat,1) "+
+                          "order by ifnull(obat_bmhp_oksigen.kode_kat,1),jenis.nama",
             sqlpsdetaillab="select sum(detail_periksa_lab.biaya_item) as total,sum(detail_periksa_lab.bagian_perujuk+detail_periksa_lab.bagian_dokter) as totaldokter, "+
                            "sum(detail_periksa_lab.bagian_laborat) as totalpetugas,sum(detail_periksa_lab.kso) as totalkso,sum(detail_periksa_lab.bhp) as totalbhp "+
                            "from detail_periksa_lab where detail_periksa_lab.no_rawat=? "+
@@ -4919,11 +4923,21 @@ private void MnPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
         try{      
             pscariobat=koneksi.prepareStatement(sqlpscariobat);
             try {
+                int kodeKat=1;
+                int kodeKatSebelumnya=0;
                 pscariobat.setString(1,TNoRw.getText());
                 rscariobat=pscariobat.executeQuery();
                 //embalase=0;
                 if(centangobatralan.equals("Yes")){
                     while(rscariobat.next()){
+                        kodeKat=rscariobat.getInt("kode_kat");
+                        if((kodeKat<1)||(kodeKat>3)){
+                            kodeKat=1;
+                        }
+                        if(kodeKatSebelumnya!=kodeKat){
+                            kodeKatSebelumnya=kodeKat;
+                            tabModeRwJlDr.addRow(new Object[]{true,"",""+getKategoriObatBMHPOksigen(kodeKat),"",null,null,null,null,"Obat"});
+                        }
                         tabModeRwJlDr.addRow(new Object[]{true,"",rscariobat.getString("nama_brng")+" ("+rscariobat.getString("nama")+")",":",
                                        rscariobat.getDouble("biaya_obat"),rscariobat.getDouble("jml"),rscariobat.getDouble("tambahan"),
                                        (rscariobat.getDouble("total")+rscariobat.getDouble("tambahan")),"Obat"});
@@ -4931,6 +4945,14 @@ private void MnPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
                     }
                 }else{
                     while(rscariobat.next()){
+                        kodeKat=rscariobat.getInt("kode_kat");
+                        if((kodeKat<1)||(kodeKat>3)){
+                            kodeKat=1;
+                        }
+                        if(kodeKatSebelumnya!=kodeKat){
+                            kodeKatSebelumnya=kodeKat;
+                            tabModeRwJlDr.addRow(new Object[]{false,"",""+getKategoriObatBMHPOksigen(kodeKat),"",null,null,null,null,"Obat"});
+                        }
                         tabModeRwJlDr.addRow(new Object[]{false,"",rscariobat.getString("nama_brng")+" ("+rscariobat.getString("nama")+")",":",
                                        rscariobat.getDouble("biaya_obat"),rscariobat.getDouble("jml"),rscariobat.getDouble("tambahan"),
                                        (rscariobat.getDouble("total")+rscariobat.getDouble("tambahan")),"Obat"});
@@ -4964,6 +4986,17 @@ private void MnPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
             }else{
                 tabModeRwJlDr.addRow(new Object[]{true,"",""+Valid.SetAngka3(subttl),"",null,null,null,null,"TtlObat"});            
             }                
+        }
+    }
+
+    private String getKategoriObatBMHPOksigen(int kodeKat){
+        switch (kodeKat) {
+            case 2:
+                return "BMHP";
+            case 3:
+                return "GAS MEDIS";
+            default:
+                return "OBAT";
         }
     }
 
